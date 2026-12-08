@@ -1,0 +1,252 @@
+[
+{
+  "id": "t1",
+  "title": "微信：改会议时间",
+  "scene": "工作",
+  "level": "HSK 2–3",
+  "minutes": 3,
+  "intro": "A manager changes a meeting time on WeChat. Read it the way you'd read it at 9 a.m. on a Tuesday.",
+  "body": [
+    {"who": "李经理", "text": "小陈，明天下午的会改成三点，可以吗？"},
+    {"who": "小陈", "text": "可以。需要我准备什么吗？"},
+    {"who": "李经理", "text": "把上次的会议纪要发我一下，谢谢。"},
+    {"who": "小陈", "text": "好的，我马上发。要不要抄送王总？"},
+    {"who": "李经理", "text": "不用，先给我就行。"}
+  ],
+  "glossary": [
+    {"hanzi": "改成", "pinyin": "gǎichéng", "en": "to change into"},
+    {"hanzi": "准备", "pinyin": "zhǔnbèi", "en": "to prepare"},
+    {"hanzi": "上次", "pinyin": "shàng cì", "en": "last time"},
+    {"hanzi": "要不要", "pinyin": "yào bu yào", "en": "do you want / need to"},
+    {"hanzi": "先", "pinyin": "xiān", "en": "first, for now"},
+    {"hanzi": "就行", "pinyin": "jiù xíng", "en": "that's all that's needed"}
+  ],
+  "quiz": [
+    {"q": "会议改到几点？", "options": ["下午两点", "下午三点", "上午九点", "明天上午"], "answer": 1, "why": "“改成三点” — changed to three o'clock."},
+    {"q": "李经理要小陈发什么？", "options": ["项目预算", "会议纪要", "合同", "客户的电话"], "answer": 1, "why": "“把上次的会议纪要发我一下” — send me last time's minutes."},
+    {"q": "要抄送王总吗？", "options": ["要", "不要", "只抄送王总", "李经理没说"], "answer": 1, "why": "“不用，先给我就行” — no need, just send it to me."}
+  ]
+},
+{
+  "id": "t2",
+  "title": "邮件：截止日期",
+  "scene": "工作",
+  "level": "HSK 3",
+  "minutes": 4,
+  "intro": "A group email with a hard deadline and an attachment. Find the two things you actually have to do.",
+  "body": [
+    {"who": "王总", "text": "各位，客户要求下周五之前提交最终版本。请大家确认一下自己的部分，有问题的今天下班前告诉我。"},
+    {"who": "王总", "text": "另外，附件是新的需求文档，请查收。"},
+    {"who": "小李", "text": "收到。我负责的测试报告明天可以发给您。"},
+    {"who": "王总", "text": "好的，辛苦了。"}
+  ],
+  "glossary": [
+    {"hanzi": "各位", "pinyin": "gèwèi", "en": "everyone (polite plural)"},
+    {"hanzi": "之前", "pinyin": "zhīqián", "en": "before"},
+    {"hanzi": "提交", "pinyin": "tíjiāo", "en": "to submit"},
+    {"hanzi": "最终版本", "pinyin": "zuìzhōng bǎnběn", "en": "final version"},
+    {"hanzi": "下班", "pinyin": "xiàbān", "en": "to get off work"},
+    {"hanzi": "负责", "pinyin": "fùzé", "en": "to be responsible for"},
+    {"hanzi": "报告", "pinyin": "bàogào", "en": "report"},
+    {"hanzi": "查收", "pinyin": "cháshōu", "en": "to check and receive"}
+  ],
+  "quiz": [
+    {"q": "最终版本什么时候要交？", "options": ["这周五", "下周五之前", "今天下班前", "下周一"], "answer": 1, "why": "“下周五之前提交最终版本” — before next Friday."},
+    {"q": "附件里是什么？", "options": ["测试报告", "合同", "新的需求文档", "预算表"], "answer": 2, "why": "“附件是新的需求文档” — the attachment is the new requirements doc."},
+    {"q": "小李明天发什么？", "options": ["需求文档", "测试报告", "发票", "会议纪要"], "answer": 1, "why": "“我负责的测试报告明天可以发给您” — the test report he owns."}
+  ]
+},
+{
+  "id": "t3",
+  "title": "外卖备注",
+  "scene": "生活",
+  "level": "HSK 2",
+  "minutes": 2,
+  "intro": "A delivery-app chat. This is the exact register you'll meet when ordering food.",
+  "body": [
+    {"who": "商家", "text": "您好，您点的牛肉面不要辣，对吗？"},
+    {"who": "你", "text": "对，不要辣。另外可以多给我一双筷子吗？"},
+    {"who": "商家", "text": "没问题。大概三十分钟送到。"},
+    {"who": "你", "text": "好的，谢谢。请放在门口，不用敲门。"},
+    {"who": "商家", "text": "收到。"}
+  ],
+  "glossary": [
+    {"hanzi": "外卖", "pinyin": "wàimài", "en": "food delivery"},
+    {"hanzi": "备注", "pinyin": "bèizhù", "en": "note / comment"},
+    {"hanzi": "下单", "pinyin": "xiàdān", "en": "to place an order"},
+    {"hanzi": "另外", "pinyin": "lìngwài", "en": "in addition"},
+    {"hanzi": "筷子", "pinyin": "kuàizi", "en": "chopsticks"},
+    {"hanzi": "送到", "pinyin": "sòngdào", "en": "to deliver to"},
+    {"hanzi": "门口", "pinyin": "ménkǒu", "en": "doorway"},
+    {"hanzi": "敲门", "pinyin": "qiāomén", "en": "to knock"}
+  ],
+  "quiz": [
+    {"q": "你点了什么？", "options": ["牛肉面", "炒饭", "饺子", "汤"], "answer": 0, "why": "“您点的牛肉面” — the beef noodles you ordered."},
+    {"q": "你要求多给什么？", "options": ["勺子", "筷子", "纸巾", "辣椒"], "answer": 1, "why": "“多给我一双筷子” — one more pair of chopsticks."},
+    {"q": "外卖放在哪里？", "options": ["前台", "门口", "电梯", "楼下"], "answer": 1, "why": "“请放在门口” — please leave it at the door."}
+  ]
+},
+{
+  "id": "t4",
+  "title": "招租广告",
+  "scene": "租房",
+  "level": "HSK 3",
+  "minutes": 4,
+  "intro": "A rental listing. Dense, full of abbreviations — exactly what a 租房 app looks like.",
+  "body": [
+    {"who": null, "text": "【整租】两室一厅，75平米，精装修，家电齐全。"},
+    {"who": null, "text": "位置：地铁2号线，走路5分钟。"},
+    {"who": null, "text": "租金：4500元/月，押一付三，水电网另算。"},
+    {"who": null, "text": "要求：不养宠物，长租优先。"},
+    {"who": null, "text": "看房时间：周末上午10点以后。联系：微信同号。"}
+  ],
+  "glossary": [
+    {"hanzi": "整租", "pinyin": "zhěngzū", "en": "rent the whole apartment"},
+    {"hanzi": "两室一厅", "pinyin": "liǎng shì yī tīng", "en": "two bedrooms, one living room"},
+    {"hanzi": "平米", "pinyin": "píngmǐ", "en": "square metre"},
+    {"hanzi": "精装修", "pinyin": "jīngzhuāngxiū", "en": "nicely renovated"},
+    {"hanzi": "家电", "pinyin": "jiādiàn", "en": "home appliances"},
+    {"hanzi": "齐全", "pinyin": "qíquán", "en": "complete, all there"},
+    {"hanzi": "租金", "pinyin": "zūjīn", "en": "rent"},
+    {"hanzi": "另算", "pinyin": "lìng suàn", "en": "calculated separately"},
+    {"hanzi": "宠物", "pinyin": "chǒngwù", "en": "pet"},
+    {"hanzi": "长租", "pinyin": "chángzū", "en": "long-term rental"},
+    {"hanzi": "看房", "pinyin": "kànfáng", "en": "to view an apartment"},
+    {"hanzi": "同号", "pinyin": "tóng hào", "en": "same number (as the WeChat ID)"}
+  ],
+  "quiz": [
+    {"q": "房租多少钱一个月？", "options": ["3500元", "4500元", "5000元", "750元"], "answer": 1, "why": "“4500元/月” — 4,500 yuan per month."},
+    {"q": "水电网包含在房租里吗？", "options": ["包含", "不包含，另算", "只包含水", "不清楚"], "answer": 1, "why": "“水电网另算” — water, electricity and internet are billed separately."},
+    {"q": "房东不接受什么？", "options": ["长租", "养宠物", "两个人住", "周末看房"], "answer": 1, "why": "“不养宠物” — no pets."}
+  ]
+},
+{
+  "id": "t5",
+  "title": "系统更新提示",
+  "scene": "电脑",
+  "level": "HSK 3",
+  "minutes": 3,
+  "intro": "The dialog you click through without reading. Today you read it.",
+  "body": [
+    {"who": null, "text": "系统更新"},
+    {"who": null, "text": "您的手机可以更新到 18.2 版本。"},
+    {"who": null, "text": "更新时间大约需要 10 分钟，请连接无线网络并保持电量在 50% 以上。"},
+    {"who": null, "text": "更新后，部分设置可能会恢复默认。"},
+    {"who": null, "text": "如遇问题，请前往“设置 > 通用 > 软件更新”重新下载。"}
+  ],
+  "glossary": [
+    {"hanzi": "系统", "pinyin": "xìtǒng", "en": "system"},
+    {"hanzi": "大约", "pinyin": "dàyuē", "en": "approximately"},
+    {"hanzi": "连接", "pinyin": "liánjiē", "en": "to connect"},
+    {"hanzi": "无线网络", "pinyin": "wúxiàn wǎngluò", "en": "Wi-Fi"},
+    {"hanzi": "保持", "pinyin": "bǎochí", "en": "to keep / maintain"},
+    {"hanzi": "电量", "pinyin": "diànliàng", "en": "battery level"},
+    {"hanzi": "部分", "pinyin": "bùfèn", "en": "some, part of"},
+    {"hanzi": "恢复", "pinyin": "huīfù", "en": "to restore"},
+    {"hanzi": "默认", "pinyin": "mòrèn", "en": "default"},
+    {"hanzi": "如遇", "pinyin": "rú yù", "en": "if you encounter"},
+    {"hanzi": "前往", "pinyin": "qiánwǎng", "en": "to go to"},
+    {"hanzi": "通用", "pinyin": "tōngyòng", "en": "general"}
+  ],
+  "quiz": [
+    {"q": "更新大概需要多久？", "options": ["5分钟", "10分钟", "50分钟", "一小时"], "answer": 1, "why": "“大约需要 10 分钟” — about ten minutes."},
+    {"q": "更新前要注意什么？", "options": ["连接 Wi-Fi，电量 50% 以上", "删除照片", "关掉手机", "插上耳机"], "answer": 0, "why": "“连接无线网络并保持电量在 50% 以上”."},
+    {"q": "遇到问题去哪里？", "options": ["设置 > 通用 > 软件更新", "回收站", "云端备份", "通知中心"], "answer": 0, "why": "The dialog names the exact menu path."}
+  ]
+},
+{
+  "id": "t6",
+  "title": "转账失败",
+  "scene": "银行",
+  "level": "HSK 3–4",
+  "minutes": 3,
+  "intro": "A failed bank transfer. Work out why it failed and what to do — no dictionary needed.",
+  "body": [
+    {"who": null, "text": "转账失败"},
+    {"who": null, "text": "您向张伟转账 2,000 元未成功。"},
+    {"who": null, "text": "原因：单笔转账金额超过当日限额（1,000 元）。"},
+    {"who": null, "text": "您可以：分两笔转账 / 前往“账户 > 安全设置”调整限额 / 明天再试。"},
+    {"who": null, "text": "如有疑问，请联系客服 95588。"}
+  ],
+  "glossary": [
+    {"hanzi": "失败", "pinyin": "shībài", "en": "to fail"},
+    {"hanzi": "未成功", "pinyin": "wèi chénggōng", "en": "unsuccessful (formal)"},
+    {"hanzi": "原因", "pinyin": "yuányīn", "en": "reason"},
+    {"hanzi": "单笔", "pinyin": "dānbǐ", "en": "per transaction"},
+    {"hanzi": "金额", "pinyin": "jīn'é", "en": "amount of money"},
+    {"hanzi": "超过", "pinyin": "chāoguò", "en": "to exceed"},
+    {"hanzi": "当日", "pinyin": "dāngrì", "en": "the same day"},
+    {"hanzi": "限额", "pinyin": "xiàn'é", "en": "limit"},
+    {"hanzi": "调整", "pinyin": "tiáozhěng", "en": "to adjust"},
+    {"hanzi": "客服", "pinyin": "kèfú", "en": "customer service"},
+    {"hanzi": "疑问", "pinyin": "yíwèn", "en": "question, doubt"}
+  ],
+  "quiz": [
+    {"q": "为什么转账失败？", "options": ["密码错误", "超过当日限额", "网络不好", "账户被删了"], "answer": 1, "why": "“单笔转账金额超过当日限额” — over the daily limit."},
+    {"q": "当日限额是多少？", "options": ["2,000元", "1,000元", "5,000元", "文中没写"], "answer": 1, "why": "The limit is in brackets: （1,000 元）."},
+    {"q": "文中没有提到哪个办法？", "options": ["分两笔转账", "调整限额", "明天再试", "去银行柜台"], "answer": 3, "why": "Only transfer splitting, adjusting the limit, and retrying tomorrow are listed."}
+  ]
+},
+{
+  "id": "t7",
+  "title": "医院预约短信",
+  "scene": "健康",
+  "level": "HSK 3",
+  "minutes": 3,
+  "intro": "An appointment SMS. Times, room numbers, and two things to bring.",
+  "body": [
+    {"who": null, "text": "【市第一医院】您已预约 12 月 9 日（周二）上午 9:30，内科 3 诊室，王医生。"},
+    {"who": null, "text": "请提前 15 分钟到一楼自助机取号，带好身份证和医保卡。"},
+    {"who": null, "text": "如需改期，请提前一天在公众号取消预约。"}
+  ],
+  "glossary": [
+    {"hanzi": "预约", "pinyin": "yùyuē", "en": "appointment"},
+    {"hanzi": "内科", "pinyin": "nèikē", "en": "internal medicine"},
+    {"hanzi": "诊室", "pinyin": "zhěnshì", "en": "consulting room"},
+    {"hanzi": "提前", "pinyin": "tíqián", "en": "in advance"},
+    {"hanzi": "自助机", "pinyin": "zìzhùjī", "en": "self-service machine"},
+    {"hanzi": "取号", "pinyin": "qǔhào", "en": "to take a number"},
+    {"hanzi": "身份证", "pinyin": "shēnfènzhèng", "en": "ID card"},
+    {"hanzi": "医保卡", "pinyin": "yībǎokǎ", "en": "health insurance card"},
+    {"hanzi": "改期", "pinyin": "gǎiqī", "en": "to reschedule"},
+    {"hanzi": "公众号", "pinyin": "gōngzhònghào", "en": "official (WeChat) account"}
+  ],
+  "quiz": [
+    {"q": "应该几点到诊室？", "options": ["9:00", "9:15", "9:30", "10:00"], "answer": 1, "why": "Appointment 9:30, “提前 15 分钟” → 9:15."},
+    {"q": "到一楼做什么？", "options": ["交钱", "在自助机取号", "拿药", "做检查"], "answer": 1, "why": "“到一楼自助机取号”."},
+    {"q": "要改时间的话，怎么取消？", "options": ["打电话", "在公众号取消", "去医院", "不能取消"], "answer": 1, "why": "“在公众号取消预约”，提前一天."}
+  ]
+},
+{
+  "id": "t8",
+  "title": "车站广播",
+  "scene": "出行",
+  "level": "HSK 2–3",
+  "minutes": 2,
+  "intro": "A station announcement. Listen for the reason, the delay, and what it costs to change your ticket.",
+  "body": [
+    {"who": null, "text": "各位旅客请注意：开往上海虹桥的 G102 次列车，因设备故障晚点约 40 分钟，预计 15:20 发车。"},
+    {"who": null, "text": "已购票的旅客可以在一楼改签窗口免费改签，或办理退票。"},
+    {"who": null, "text": "给您带来不便，敬请谅解。"}
+  ],
+  "glossary": [
+    {"hanzi": "旅客", "pinyin": "lǚkè", "en": "passenger"},
+    {"hanzi": "开往", "pinyin": "kāiwǎng", "en": "bound for"},
+    {"hanzi": "次列车", "pinyin": "cì lièchē", "en": "train no. …"},
+    {"hanzi": "设备", "pinyin": "shèbèi", "en": "equipment"},
+    {"hanzi": "故障", "pinyin": "gùzhàng", "en": "malfunction"},
+    {"hanzi": "晚点", "pinyin": "wǎndiǎn", "en": "delayed"},
+    {"hanzi": "预计", "pinyin": "yùjì", "en": "estimated"},
+    {"hanzi": "发车", "pinyin": "fāchē", "en": "to depart"},
+    {"hanzi": "改签窗口", "pinyin": "gǎiqiān chuāngkǒu", "en": "ticket-change window"},
+    {"hanzi": "免费", "pinyin": "miǎnfèi", "en": "free of charge"},
+    {"hanzi": "退票", "pinyin": "tuìpiào", "en": "to refund a ticket"},
+    {"hanzi": "谅解", "pinyin": "liàngjiě", "en": "to understand and forgive"}
+  ],
+  "quiz": [
+    {"q": "火车为什么晚点？", "options": ["天气", "设备故障", "人太多", "没有司机"], "answer": 1, "why": "“因设备故障晚点” — equipment malfunction."},
+    {"q": "晚点多长时间？", "options": ["15分钟", "40分钟", "20分钟", "1小时"], "answer": 1, "why": "“晚点约 40 分钟”."},
+    {"q": "改签要钱吗？", "options": ["要", "不要，免费", "一半", "没说"], "answer": 1, "why": "“免费改签” — free of charge."}
+  ]
+}
+]

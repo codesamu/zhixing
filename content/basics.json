@@ -1,0 +1,646 @@
+[
+{
+  "id": "b1",
+  "num": "01",
+  "title": "Sounds first, then words",
+  "zh": "拼音 · 四声",
+  "blurb": "Every character is one syllable with a tone. Ten minutes here saves months of guessing later.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "Chinese is not written with letters",
+      "body": "There is no alphabet to sound out. Each character is one syllable, and pinyin is the romanisation used in dictionaries, on keyboards and in this app. You need pinyin to type, so learn it early — but you never have to write it by hand."
+    },
+    {
+      "kind": "tones",
+      "title": "Four tones, one syllable",
+      "rows": [
+        { "tone": "1st", "mark": "mā", "pitch": "high and flat, held", "example": { "hanzi": "妈", "pinyin": "mā", "en": "mum" } },
+        { "tone": "2nd", "mark": "má", "pitch": "rising, like a surprised question", "example": { "hanzi": "麻", "pinyin": "má", "en": "numb / hemp" } },
+        { "tone": "3rd", "mark": "mǎ", "pitch": "dips low, then rises", "example": { "hanzi": "马", "pinyin": "mǎ", "en": "horse" } },
+        { "tone": "4th", "mark": "mà", "pitch": "sharp fall, like a firm instruction", "example": { "hanzi": "骂", "pinyin": "mà", "en": "to scold" } },
+        { "tone": "neutral", "mark": "ma", "pitch": "light and quick, no contour", "example": { "hanzi": "吗", "pinyin": "ma", "en": "question particle" } }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "The tone is part of the word",
+      "body": "mā means mum, mǎ means horse. Same letters, different word. People will usually understand you from context, but tones are what make Chinese sound like Chinese instead of a foreigner reading pinyin aloud."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "你", "pinyin": "nǐ", "en": "you" },
+        { "hanzi": "好", "pinyin": "hǎo", "en": "good" },
+        { "hanzi": "是", "pinyin": "shì", "en": "to be" },
+        { "hanzi": "茶", "pinyin": "chá", "en": "tea" },
+        { "hanzi": "妈", "pinyin": "mā", "en": "mum" },
+        { "hanzi": "马", "pinyin": "mǎ", "en": "horse" }
+      ]
+    },
+    {
+      "kind": "note",
+      "title": "The sounds English does not have",
+      "body": "zh, ch, sh are said with the tongue curled back. j, q, x are said with the tongue forward and the lips spread, almost smiling. ü is 'ee' with rounded lips, written u after j, q, x and y. In zhi, chi, shi, ri the i is not 'ee' — it is a buzzy vowel. Everything else is close to English."
+    },
+    {
+      "kind": "build",
+      "en": "Hello!",
+      "pinyin": "Nǐ hǎo!",
+      "parts": ["你", "好"],
+      "punct": "！",
+      "note": "Two third tones in a row: the first becomes second. nǐ hǎo is said ní hǎo."
+    }
+  ]
+},
+{
+  "id": "b2",
+  "num": "02",
+  "title": "A is B — 是",
+  "zh": "我是…",
+  "blurb": "The first sentence pattern. Same word order as English, and 是 never changes.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "Subject, verb, object",
+      "body": "Chinese word order is the same as English: who does what to whom. 我 (I) 是 (am) 学生 (student). What you do not do is conjugate: 是 is 是 for I, you, he, she, we and they. One form, always."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "我", "pinyin": "wǒ", "en": "I / me" },
+        { "hanzi": "他", "pinyin": "tā", "en": "he / him" },
+        { "hanzi": "她", "pinyin": "tā", "en": "she / her" },
+        { "hanzi": "学生", "pinyin": "xuésheng", "en": "student" },
+        { "hanzi": "老师", "pinyin": "lǎoshī", "en": "teacher" },
+        { "hanzi": "人", "pinyin": "rén", "en": "person" },
+        { "hanzi": "中国", "pinyin": "Zhōngguó", "en": "China" },
+        { "hanzi": "中国人", "pinyin": "Zhōngguórén", "en": "Chinese person" },
+        { "hanzi": "不", "pinyin": "bù", "en": "not" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "是 only joins two nouns",
+      "body": "我是学生 is fine because student is a noun. But 'I am tired' is NOT 我是累 — it is 我很累, with no 是 at all. Adjectives in Chinese are verbs; they need no 'to be'."
+    },
+    {
+      "kind": "note",
+      "title": "Turning it into a question: 吗",
+      "body": "Put 吗 at the end of a statement and it becomes a yes/no question. 你是老师 (you are a teacher) → 你是老师吗？ (are you a teacher?). Word order does not change at all. Answer with 是 or 不是."
+    },
+    {
+      "kind": "build",
+      "en": "I am a student.",
+      "pinyin": "Wǒ shì xuésheng.",
+      "parts": ["我", "是", "学生"]
+    },
+    {
+      "kind": "build",
+      "en": "Are you a teacher?",
+      "pinyin": "Nǐ shì lǎoshī ma?",
+      "parts": ["你", "是", "老师", "吗"],
+      "punct": "？"
+    },
+    {
+      "kind": "build",
+      "en": "He is not Chinese.",
+      "pinyin": "Tā bú shì Zhōngguórén.",
+      "parts": ["他", "不", "是", "中国人"],
+      "note": "不 becomes bú before a fourth tone: bú shì."
+    }
+  ]
+},
+{
+  "id": "b3",
+  "num": "03",
+  "title": "Your name — 叫 and 姓",
+  "zh": "我叫…",
+  "blurb": "Introduce yourself, ask someone's name, and ask it back with 呢.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "Two verbs for names",
+      "body": "姓 is your family name. 叫 is what you are called — full name or first name. Chinese family names come first: 王小明 is surname 王, given name 小明."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "叫", "pinyin": "jiào", "en": "to be called" },
+        { "hanzi": "名字", "pinyin": "míngzi", "en": "name" },
+        { "hanzi": "什么", "pinyin": "shénme", "en": "what" },
+        { "hanzi": "姓", "pinyin": "xìng", "en": "surname" },
+        { "hanzi": "呢", "pinyin": "ne", "en": "and…? (question particle)" },
+        { "hanzi": "请", "pinyin": "qǐng", "en": "please" },
+        { "hanzi": "朋友", "pinyin": "péngyou", "en": "friend" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "什么 goes where the answer goes",
+      "body": "你叫什么名字？ is literally 'you called what name?'. Chinese does not move the question word to the front: the question word sits exactly where the answer would sit. 我叫小明 / 我叫什么? Keep that in mind and questions become easy."
+    },
+    {
+      "kind": "note",
+      "title": "请问 and 呢",
+      "body": "请问 (may I ask) is the polite way to open a question with a stranger. 呢 at the end means 'and…?': 我姓王，你呢？ — I'm surnamed Wang, and you?"
+    },
+    {
+      "kind": "build",
+      "en": "My name is Xiaoming.",
+      "pinyin": "Wǒ jiào Xiǎomíng.",
+      "parts": ["我", "叫", "小明"]
+    },
+    {
+      "kind": "build",
+      "en": "What is your name?",
+      "pinyin": "Nǐ jiào shénme míngzi?",
+      "parts": ["你", "叫", "什么", "名字"],
+      "punct": "？"
+    },
+    {
+      "kind": "build",
+      "en": "My surname is Wang.",
+      "pinyin": "Wǒ xìng Wáng.",
+      "parts": ["我", "姓", "王"]
+    }
+  ]
+},
+{
+  "id": "b4",
+  "num": "04",
+  "title": "Numbers and counting",
+  "zh": "一二三…",
+  "blurb": "One to ten unlocks prices, phone numbers, ages and time. The system is completely regular.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "You only memorise ten",
+      "body": "十一 is eleven (ten-one), 二十 is twenty (two-ten), 二十五 is twenty-five (two-ten-five). Once you know 1–10 you can say any number, and counting words are simply stacked in front of the noun: 三个人, three people."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "一", "pinyin": "yī", "en": "one" },
+        { "hanzi": "二", "pinyin": "èr", "en": "two" },
+        { "hanzi": "三", "pinyin": "sān", "en": "three" },
+        { "hanzi": "四", "pinyin": "sì", "en": "four" },
+        { "hanzi": "五", "pinyin": "wǔ", "en": "five" },
+        { "hanzi": "六", "pinyin": "liù", "en": "six" },
+        { "hanzi": "七", "pinyin": "qī", "en": "seven" },
+        { "hanzi": "八", "pinyin": "bā", "en": "eight" },
+        { "hanzi": "九", "pinyin": "jiǔ", "en": "nine" },
+        { "hanzi": "十", "pinyin": "shí", "en": "ten" },
+        { "hanzi": "两", "pinyin": "liǎng", "en": "two (before a measure word)" },
+        { "hanzi": "几", "pinyin": "jǐ", "en": "how many (small numbers)" },
+        { "hanzi": "多少", "pinyin": "duōshao", "en": "how much / how many" },
+        { "hanzi": "个", "pinyin": "gè", "en": "general measure word" },
+        { "hanzi": "岁", "pinyin": "suì", "en": "years old" },
+        { "hanzi": "今年", "pinyin": "jīnnián", "en": "this year" },
+        { "hanzi": "有", "pinyin": "yǒu", "en": "to have" },
+        { "hanzi": "孩子", "pinyin": "háizi", "en": "child" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "Measure words are not optional",
+      "body": "You cannot say 三孩子. Between a number and a noun you need a measure word, and 个 is the one that fits almost everything: 三个孩子, 两个朋友. Books take 本, flat things take 张, people in a family take 口."
+    },
+    {
+      "kind": "build",
+      "en": "I am twenty-five this year.",
+      "pinyin": "Wǒ jīnnián èrshíwǔ suì.",
+      "parts": ["我", "今年", "二十五", "岁"]
+    },
+    {
+      "kind": "build",
+      "en": "I have two children.",
+      "pinyin": "Wǒ yǒu liǎng gè háizi.",
+      "parts": ["我", "有", "两个", "孩子"]
+    },
+    {
+      "kind": "build",
+      "en": "How many friends do you have?",
+      "pinyin": "Nǐ yǒu jǐ gè péngyou?",
+      "parts": ["你", "有", "几个", "朋友"],
+      "punct": "？"
+    }
+  ]
+},
+{
+  "id": "b5",
+  "num": "05",
+  "title": "Having and not having",
+  "zh": "有 · 没有",
+  "blurb": "有 is the everyday verb for possession, family, and 'there is'. Its negative is irregular — in a useful way.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "没, not 不",
+      "body": "To say you do not have something you use 没有, never 不有. This is the one verb whose negative is not 不, and it is worth over-learning now because 没 also negates the past: 我没去, I did not go."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "没有", "pinyin": "méiyǒu", "en": "to not have" },
+        { "hanzi": "哥哥", "pinyin": "gēge", "en": "older brother" },
+        { "hanzi": "姐姐", "pinyin": "jiějie", "en": "older sister" },
+        { "hanzi": "家", "pinyin": "jiā", "en": "home / family" },
+        { "hanzi": "猫", "pinyin": "māo", "en": "cat" },
+        { "hanzi": "狗", "pinyin": "gǒu", "en": "dog" },
+        { "hanzi": "口", "pinyin": "kǒu", "en": "measure word for family members" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "有 also means 'there is'",
+      "body": "桌子上有一本书 — on the table there is a book. Chinese has no separate 'there is'; 有 covers having and existing. 没有 covers both 'I don't have' and 'there isn't'."
+    },
+    {
+      "kind": "build",
+      "en": "I have an older brother.",
+      "pinyin": "Wǒ yǒu yí gè gēge.",
+      "parts": ["我", "有", "一个", "哥哥"],
+      "note": "一 before a measure word is often said yí, and 一个 runs together."
+    },
+    {
+      "kind": "build",
+      "en": "I don't have a cat.",
+      "pinyin": "Wǒ méiyǒu māo.",
+      "parts": ["我", "没有", "猫"]
+    },
+    {
+      "kind": "build",
+      "en": "How many people are in your family?",
+      "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+      "parts": ["你", "家", "有", "几", "口", "人"],
+      "punct": "？"
+    }
+  ]
+},
+{
+  "id": "b6",
+  "num": "06",
+  "title": "This, that, mine",
+  "zh": "这 · 那 · 的",
+  "blurb": "Point at things and claim them. 的 is the most common character in written Chinese.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "这 and 那 need a measure word",
+      "body": "这 on its own means 'this' but cannot stand before a noun alone: 这书 is wrong, 这本书 is right. In speech 这个 and 那个 are the safe default — this one, that one."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "这", "pinyin": "zhè", "en": "this" },
+        { "hanzi": "那", "pinyin": "nà", "en": "that" },
+        { "hanzi": "这个", "pinyin": "zhège", "en": "this one" },
+        { "hanzi": "那个", "pinyin": "nàge", "en": "that one" },
+        { "hanzi": "的", "pinyin": "de", "en": "possessive particle ('s)" },
+        { "hanzi": "书", "pinyin": "shū", "en": "book" },
+        { "hanzi": "手机", "pinyin": "shǒujī", "en": "mobile phone" },
+        { "hanzi": "谁", "pinyin": "shéi", "en": "who" },
+        { "hanzi": "本", "pinyin": "běn", "en": "measure word for books" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "的 works like 's",
+      "body": "我的书 = my book, 老师的名字 = the teacher's name. Because 的 already marks the owner, 我的 on its own means 'mine': 这是我的，那是你的 — this is mine, that is yours."
+    },
+    {
+      "kind": "build",
+      "en": "This is my book.",
+      "pinyin": "Zhè shì wǒ de shū.",
+      "parts": ["这", "是", "我", "的", "书"]
+    },
+    {
+      "kind": "build",
+      "en": "Whose phone is that?",
+      "pinyin": "Nà shì shéi de shǒujī?",
+      "parts": ["那", "是", "谁", "的", "手机"],
+      "punct": "？"
+    },
+    {
+      "kind": "build",
+      "en": "This book is mine.",
+      "pinyin": "Zhè běn shū shì wǒ de.",
+      "parts": ["这", "本", "书", "是", "我", "的"]
+    }
+  ]
+},
+{
+  "id": "b7",
+  "num": "07",
+  "title": "Where things are",
+  "zh": "在 · 在哪里",
+  "blurb": "Ask for the restroom, say where you are, and stop using 是 for location.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "在 is 'to be at'",
+      "body": "我是家 is wrong; 我在家 is right. 在 is a verb on its own — to be located at. Location questions use 在哪里 (written) or 在哪儿 (spoken)."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "在", "pinyin": "zài", "en": "at / to be located" },
+        { "hanzi": "哪里", "pinyin": "nǎlǐ", "en": "where (written)" },
+        { "hanzi": "哪儿", "pinyin": "nǎr", "en": "where (spoken)" },
+        { "hanzi": "学校", "pinyin": "xuéxiào", "en": "school" },
+        { "hanzi": "公司", "pinyin": "gōngsī", "en": "company / office" },
+        { "hanzi": "洗手间", "pinyin": "xǐshǒujiān", "en": "restroom" },
+        { "hanzi": "这里", "pinyin": "zhèlǐ", "en": "here" },
+        { "hanzi": "那里", "pinyin": "nàlǐ", "en": "there" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "Place comes before the verb",
+      "body": "In English: I work in Beijing. In Chinese the place sits before the verb: 我在北京工作. Get used to it early — it is the single biggest word-order difference from English, and it also applies to time."
+    },
+    {
+      "kind": "build",
+      "en": "Where is the restroom?",
+      "pinyin": "Xǐshǒujiān zài nǎlǐ?",
+      "parts": ["洗手间", "在", "哪里"],
+      "punct": "？"
+    },
+    {
+      "kind": "build",
+      "en": "I am at home.",
+      "pinyin": "Wǒ zài jiā.",
+      "parts": ["我", "在", "家"]
+    },
+    {
+      "kind": "build",
+      "en": "He is at school.",
+      "pinyin": "Tā zài xuéxiào.",
+      "parts": ["他", "在", "学校"]
+    }
+  ]
+},
+{
+  "id": "b8",
+  "num": "08",
+  "title": "Eating, drinking, liking",
+  "zh": "喜欢 · 吃 · 喝",
+  "blurb": "Your first real verbs. No conjugation, so you can use them today.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "One verb for every person",
+      "body": "我喜欢, 你喜欢, 他喜欢, 我们都喜欢 — the verb never changes. Chinese marks time with words like 今天 and 明天, not by changing the verb, which makes speaking much easier than it looks."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "喜欢", "pinyin": "xǐhuan", "en": "to like" },
+        { "hanzi": "吃", "pinyin": "chī", "en": "to eat" },
+        { "hanzi": "喝", "pinyin": "hē", "en": "to drink" },
+        { "hanzi": "咖啡", "pinyin": "kāfēi", "en": "coffee" },
+        { "hanzi": "米饭", "pinyin": "mǐfàn", "en": "cooked rice" },
+        { "hanzi": "水果", "pinyin": "shuǐguǒ", "en": "fruit" },
+        { "hanzi": "都", "pinyin": "dōu", "en": "all / both" },
+        { "hanzi": "也", "pinyin": "yě", "en": "also" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "都 and 也 sit before the verb",
+      "body": "我们都喜欢喝茶 — we all like drinking tea. 我也喜欢 — I like it too. Both words go after the subject and before the verb, never at the end of the sentence."
+    },
+    {
+      "kind": "build",
+      "en": "I like drinking tea.",
+      "pinyin": "Wǒ xǐhuan hē chá.",
+      "parts": ["我", "喜欢", "喝", "茶"]
+    },
+    {
+      "kind": "build",
+      "en": "Do you eat rice?",
+      "pinyin": "Nǐ chī mǐfàn ma?",
+      "parts": ["你", "吃", "米饭", "吗"],
+      "punct": "？"
+    },
+    {
+      "kind": "build",
+      "en": "I don't drink coffee.",
+      "pinyin": "Wǒ bù hē kāfēi.",
+      "parts": ["我", "不", "喝", "咖啡"]
+    }
+  ]
+},
+{
+  "id": "b9",
+  "num": "09",
+  "title": "Not, and quite",
+  "zh": "不 · 很",
+  "blurb": "Adjectives behave like verbs, which makes describing things refreshingly short.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "很 is not emphasis",
+      "body": "今天很热 does not mean 'today is very hot' — it means 'today is hot'. A bare adjective sounds like a comparison, so 很 is the neutral link. If you actually want 'very', say 非常 or stress the word."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "很", "pinyin": "hěn", "en": "quite (neutral before adjectives)" },
+        { "hanzi": "忙", "pinyin": "máng", "en": "busy" },
+        { "hanzi": "累", "pinyin": "lèi", "en": "tired" },
+        { "hanzi": "大", "pinyin": "dà", "en": "big" },
+        { "hanzi": "小", "pinyin": "xiǎo", "en": "small" },
+        { "hanzi": "热", "pinyin": "rè", "en": "hot" },
+        { "hanzi": "冷", "pinyin": "lěng", "en": "cold" },
+        { "hanzi": "太", "pinyin": "tài", "en": "too (excessively)" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "不很 is not a thing",
+      "body": "To soften a negative use 不太: 我不太忙, I'm not very busy. 太…了 wraps the adjective: 太好了! (great!), 太贵了 (too expensive). That 了 marks a change of state, not the past."
+    },
+    {
+      "kind": "build",
+      "en": "I'm not busy.",
+      "pinyin": "Wǒ bù máng.",
+      "parts": ["我", "不", "忙"]
+    },
+    {
+      "kind": "build",
+      "en": "It's hot today.",
+      "pinyin": "Jīntiān hěn rè.",
+      "parts": ["今天", "很", "热"]
+    },
+    {
+      "kind": "build",
+      "en": "This one is big.",
+      "pinyin": "Zhège hěn dà.",
+      "parts": ["这个", "很", "大"],
+      "note": "The other half is its own sentence: 那个很小 — that one is small."
+    }
+  ]
+},
+{
+  "id": "b10",
+  "num": "10",
+  "title": "Time words go early",
+  "zh": "今天 · 明天 · 几点",
+  "blurb": "Telling time, making plans, and the word order that makes both work.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "Time before the verb",
+      "body": "我明天去北京 — I tomorrow go Beijing. Not 我去北京明天. The same rule as place: time, then place, then verb. 明天下午三点 is a perfectly normal stack in front of the verb."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "今天", "pinyin": "jīntiān", "en": "today" },
+        { "hanzi": "明天", "pinyin": "míngtiān", "en": "tomorrow" },
+        { "hanzi": "昨天", "pinyin": "zuótiān", "en": "yesterday" },
+        { "hanzi": "现在", "pinyin": "xiànzài", "en": "now" },
+        { "hanzi": "点", "pinyin": "diǎn", "en": "o'clock" },
+        { "hanzi": "分", "pinyin": "fēn", "en": "minute" },
+        { "hanzi": "早上", "pinyin": "zǎoshang", "en": "morning" },
+        { "hanzi": "下午", "pinyin": "xiàwǔ", "en": "afternoon" },
+        { "hanzi": "晚上", "pinyin": "wǎnshang", "en": "evening" },
+        { "hanzi": "星期", "pinyin": "xīngqī", "en": "week" },
+        { "hanzi": "去", "pinyin": "qù", "en": "to go" },
+        { "hanzi": "北京", "pinyin": "Běijīng", "en": "Beijing" },
+        { "hanzi": "见", "pinyin": "jiàn", "en": "to see / meet" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "Asking the time",
+      "body": "现在几点？ — what time is it now? Answer with the number and 点: 三点, 三点半 (half past three), 三点一刻 (quarter past). 两点, not 二点, for two o'clock."
+    },
+    {
+      "kind": "build",
+      "en": "What time is it now?",
+      "pinyin": "Xiànzài jǐ diǎn?",
+      "parts": ["现在", "几", "点"],
+      "punct": "？"
+    },
+    {
+      "kind": "build",
+      "en": "I'm going to Beijing tomorrow.",
+      "pinyin": "Wǒ míngtiān qù Běijīng.",
+      "parts": ["我", "明天", "去", "北京"]
+    },
+    {
+      "kind": "build",
+      "en": "See you at three this afternoon.",
+      "pinyin": "Wǒmen xiàwǔ sān diǎn jiàn.",
+      "parts": ["我们", "下午", "三", "点", "见"],
+      "note": "我们 is we/us — 我 plus 们, which makes any pronoun plural."
+    }
+  ]
+},
+{
+  "id": "b11",
+  "num": "11",
+  "title": "Can, able, want",
+  "zh": "会 · 能 · 想",
+  "blurb": "Three words English both calls 'can'. They are not interchangeable.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "会 vs 能",
+      "body": "会 is a skill you learned: 我会说中文, I can speak Chinese. 能 is ability or permission in this moment: 你能写下来吗？, can you write it down? Use 会 for languages and skills, 能 when something is physically or practically possible."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "会", "pinyin": "huì", "en": "can (learned skill)" },
+        { "hanzi": "能", "pinyin": "néng", "en": "can (able / permitted)" },
+        { "hanzi": "想", "pinyin": "xiǎng", "en": "to want / to miss" },
+        { "hanzi": "说", "pinyin": "shuō", "en": "to speak" },
+        { "hanzi": "写", "pinyin": "xiě", "en": "to write" },
+        { "hanzi": "中文", "pinyin": "zhōngwén", "en": "Chinese (language)" },
+        { "hanzi": "英文", "pinyin": "yīngwén", "en": "English (language)" },
+        { "hanzi": "打字", "pinyin": "dǎzì", "en": "to type" },
+        { "hanzi": "学", "pinyin": "xué", "en": "to learn" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "想 is 'want', not 'thinking'",
+      "body": "我想学中文 — I want to learn Chinese. 想 + verb is want to do something. To say you are thinking about something, or miss someone, the same word works from context: 我想你, I miss you."
+    },
+    {
+      "kind": "build",
+      "en": "I can speak Chinese.",
+      "pinyin": "Wǒ huì shuō zhōngwén.",
+      "parts": ["我", "会", "说", "中文"]
+    },
+    {
+      "kind": "build",
+      "en": "Can you write it down?",
+      "pinyin": "Nǐ néng xiě xiàlái ma?",
+      "parts": ["你", "能", "写", "下来", "吗"],
+      "punct": "？",
+      "note": "下来 here means 'down' — 写下来, write it down."
+    },
+    {
+      "kind": "build",
+      "en": "I want to learn Chinese.",
+      "pinyin": "Wǒ xiǎng xué zhōngwén.",
+      "parts": ["我", "想", "学", "中文"]
+    }
+  ]
+},
+{
+  "id": "b12",
+  "num": "12",
+  "title": "Buying something",
+  "zh": "买 · 多少钱",
+  "blurb": "Prices, the polite refusal, and the sentence you will use in every shop.",
+  "steps": [
+    {
+      "kind": "note",
+      "title": "Money is simple",
+      "body": "块 is the everyday word for yuan: 二十五块 is 25 yuan. 多少钱 asks the price of anything — 这个多少钱？ works in a shop, a taxi and a market. 要 is 'want' when you are choosing: 我要这个."
+    },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "买", "pinyin": "mǎi", "en": "to buy" },
+        { "hanzi": "要", "pinyin": "yào", "en": "to want / will" },
+        { "hanzi": "钱", "pinyin": "qián", "en": "money" },
+        { "hanzi": "块", "pinyin": "kuài", "en": "yuan (colloquial)" },
+        { "hanzi": "贵", "pinyin": "guì", "en": "expensive" },
+        { "hanzi": "便宜", "pinyin": "piányi", "en": "cheap" },
+        { "hanzi": "一点", "pinyin": "yìdiǎn", "en": "a little" }
+      ]
+    },
+    {
+      "kind": "tip",
+      "title": "Bargaining, politely",
+      "body": "太贵了 (too expensive) then 便宜一点 (a bit cheaper) is the standard market move, softened with 可以吗？ — 便宜一点可以吗？ In a shop with fixed prices, just point: 我要这个。"
+    },
+    {
+      "kind": "build",
+      "en": "How much is this?",
+      "pinyin": "Zhège duōshao qián?",
+      "parts": ["这个", "多少", "钱"],
+      "punct": "？"
+    },
+    {
+      "kind": "build",
+      "en": "That's too expensive.",
+      "pinyin": "Tài guì le.",
+      "parts": ["太", "贵", "了"]
+    },
+    {
+      "kind": "build",
+      "en": "I'll take this one.",
+      "pinyin": "Wǒ yào zhège.",
+      "parts": ["我", "要", "这个"]
+    }
+  ]
+}
+]
