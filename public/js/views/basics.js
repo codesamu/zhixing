@@ -245,7 +245,7 @@ function index(main, ctx, { lessons, done }) {
         { class: 'stack', style: { gap: '4px' } },
         h('p', { class: 'eyebrow' }, '从零开始 · start from zero'),
         h('h1', {}, 'Basics'),
-        h('p', { class: 'muted small' }, 'Pinyin, tones, and the twelve sentence patterns everything else is built on.')
+        h('p', { class: 'muted small' }, 'Pinyin, tones, and one sentence pattern per chapter — plus the words that describe the language itself.')
       ),
       h(
         'div',
@@ -278,7 +278,7 @@ function index(main, ctx, { lessons, done }) {
             'div',
             { class: 'empty' },
             h('div', { class: 'hanzi', style: { fontSize: '44px', color: 'var(--jade)' } }, '恭喜'),
-            h('h2', {}, 'All twelve lessons done'),
+            h('h2', {}, `All ${lessons.length} lessons done`),
             h('p', { class: 'muted small' }, 'Keep the words alive in review, and build sentences whenever word order starts to feel slippery.')
           )
         ),

@@ -17,20 +17,45 @@ const HINTS = {
   wrong: { cls: 'bad', text: '不对 · not yet' }
 };
 
-export default async function reviewView(main, ctx) {
-  const { cards } = await api.get('/api/session?n=20');
+const chapterHead = (c) => (c.num ? `第 ${Number(c.num)} 课 · ${c.title}` : `${c.zh} · ${c.title}`);
+
+export default async function reviewView(main, ctx, params = []) {
+  const chapter = params[0] || null;
+  const [data, chapterData] = await Promise.all([
+    api.get(`/api/session?n=20${chapter ? `&chapter=${encodeURIComponent(chapter)}` : ''}`),
+    api.get('/api/chapters')
+  ]);
+  const { cards } = data;
+  const chapters = chapterData.chapters || [];
+  const here = chapter ? chapters.find((c) => c.id === chapter) || null : null;
 
   if (!cards.length) {
+    const elsewhere = chapters.filter((c) => c.id !== chapter && (c.due > 0 || c.fresh > 0)).slice(0, 8);
     main.replaceChildren(
       h('div', { class: 'panel glass' },
         h('div', { class: 'empty' },
           h('div', { class: 'hanzi' }, '空'),
-          h('h2', {}, 'Nothing due'),
-          h('p', { class: 'muted small' }, 'Come back later, or add a phrase you actually need.'),
-          h('div', { class: 'row' },
+          h('h2', {}, here ? `${here.zh} is clear` : 'Nothing due'),
+          h('p', { class: 'muted small' },
+            here
+              ? 'Nothing due here, and every word in this chapter has been introduced. Pick another chapter.'
+              : 'Come back later, or add a phrase you actually need.'
+          ),
+          h('div', { class: 'row', style: { justifyContent: 'center' } },
+            here ? h('button', { class: 'btn', type: 'button', onclick: () => ctx.navigate('review') }, 'All chapters') : null,
+            here ? h('button', { class: 'btn ghost', type: 'button', onclick: () => ctx.navigate(`write/${chapter}`) }, 'Type this chapter') : null,
             h('button', { class: 'btn', type: 'button', onclick: () => ctx.navigate('read') }, 'Read instead'),
             h('button', { class: 'btn primary', type: 'button', onclick: () => ctx.navigate('add') }, 'Add a phrase')
-          )
+          ),
+          elsewhere.length
+            ? h('div', { class: 'chip-row', style: { justifyContent: 'center', marginTop: '12px' } },
+                ...elsewhere.map((c) =>
+                  h('button', { class: 'chip han', type: 'button', onclick: () => ctx.navigate(`review/${c.id}`) },
+                    `${c.zh} · ${c.due || c.fresh}`
+                  )
+                )
+              )
+            : null
         )
       )
     );
@@ -49,10 +74,30 @@ export default async function reviewView(main, ctx) {
     h('button', { class: 'btn ghost sm', type: 'button', onclick: () => finish() }, 'End session')
   );
 
+  const strip = h('div', { class: 'chip-row' },
+    h('button', {
+      class: `chip${chapter ? '' : ' is-active'}`,
+      type: 'button',
+      onclick: () => ctx.navigate('review')
+    }, '全部 All'),
+    ...chapters.map((c) =>
+      h('button', {
+        class: `chip han${chapter === c.id ? ' is-active' : ''}`,
+        type: 'button',
+        title: `${c.cards} cards · ${c.seen} seen · ${c.due} due · ${c.fresh} new`,
+        onclick: () => ctx.navigate(`review/${c.id}`)
+      }, `${c.zh}${c.due ? ` · ${c.due}` : ''}`)
+    )
+  );
+
   main.replaceChildren(
     h('section', { class: 'study' },
+      strip,
+      here
+        ? h('p', { class: 'tiny faint', style: { textAlign: 'center' } }, chapterHead(here))
+        : null,
       h('div', { class: 'stack', style: { gap: '8px' } },
-        h('div', { class: 'spread' }, h('p', { class: 'eyebrow' }, '复习 Review'), counter),
+        h('div', { class: 'spread' }, h('p', { class: 'eyebrow' }, here ? `复习 · ${here.zh}` : '复习 Review'), counter),
         bar
       ),
       stage,
@@ -241,9 +286,15 @@ export default async function reviewView(main, ctx) {
           h('h2', {}, answered ? `${answered} 张卡 · ${Math.round((good / answered) * 100)}% felt right` : 'Session ended early'),
           h('p', { class: 'muted small' }, 'The rest will come back when they are due.'),
           h('div', { class: 'row', style: { justifyContent: 'center' } },
-            h('button', { class: 'btn primary', type: 'button', onclick: () => ctx.navigate('review') }, 'Another set'),
-            h('button', { class: 'btn', type: 'button', onclick: () => ctx.navigate('today') }, 'Done'),
-            h('button', { class: 'btn ghost', type: 'button', onclick: () => ctx.navigate('write') }, 'Type practice')
+            h('button', {
+              class: 'btn primary',
+              type: 'button',
+              onclick: () => ctx.navigate(chapter ? `review/${chapter}` : 'review')
+            }, 'Another set'),
+            chapter
+              ? h('button', { class: 'btn', type: 'button', onclick: () => ctx.navigate(`write/${chapter}`) }, 'Type these')
+              : null,
+            h('button', { class: 'btn ghost', type: 'button', onclick: () => ctx.navigate('today') }, 'Done')
           )
         )
       )

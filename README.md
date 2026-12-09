@@ -36,10 +36,11 @@ Share → Add to Home Screen. A service worker caches the shell so it opens offl
 | Section | 中文 | What it trains |
 | --- | --- | --- |
 | Today | 今天 | Streak, today's queue, one word of the day |
-| Basics | 基础 | The from-zero course: pinyin and tones, then twelve sentence patterns (是, 有, 的, 在, 吗, time, 会/能/想), each with word tiles you assemble into sentences |
-| Review | 复习 | Spaced repetition (SM-2 flavoured) over 300 practical cards, beginning with the course vocabulary. A due card shows the characters and asks for the **sound** — type `wo`, `wo3` or `wǒ` for 我 — so you practise reading, not guessing characters from English |
+| Basics | 基础 | The from-zero course: pinyin and tones, then one sentence pattern per chapter (是, 有, 的, 在, 吗, time, 会/能/想), each with word tiles you assemble into sentences. Twelve beginner chapters, plus chapter 13 for classroom and meta words (请, 能, 怎么, 告诉, 检查…) |
+| Review | 复习 | Spaced repetition (SM-2 flavoured) over 300 practical cards, beginning with the course vocabulary. A due card shows the characters and asks for the **sound** — type `wo`, `wo3` or `wǒ` for 我 — so you practise reading, not guessing characters from English. The chapter strip drills one lesson at a time — picking a chapter by hand hands you all of its new words at once, budget or not |
 | Type | 打字 | Type characters with your own IME; pick the right character from homophones |
 | Read | 阅读 | 8 real texts — WeChat, email, delivery chat, rental ad, update dialog, bank error, hospital SMS, station announcement — tappable words, TTS, comprehension quiz |
+| Words | 词典 | Every character the app knows, grouped by chapter: hanzi, pinyin, meaning, and whether you have met it (new / learning / known). Search by 汉字, by pinyin without tones, or by meaning |
 | Computer | 电脑 | UI labels, 16 keyboard shortcuts, 8 error dialogs, a 10-point IME guide |
 | Speak | 口语 | Model audio, microphone check, per-character feedback |
 | Add | 添加 | Your own words and sentences, immediately in every mode |

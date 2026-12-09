@@ -642,5 +642,62 @@
       "parts": ["我", "要", "这个"]
     }
   ]
+},
+{
+  "id": "b13",
+  "num": "13",
+  "title": "Classroom & meta words",
+  "zh": "课堂词 · 请",
+  "blurb": "The words you use about the language itself: asking how, adding things, checking them. Everything you type into a Chinese app needs these.",
+  "steps": [
+    { "kind": "note", "title": "Words about the work", "body": "These make the rest usable: 请 for every request, 能 for asking whether something is possible, 怎么 for how, 检查 for checking your own work. 请把下面的加到应用里 is a sentence you can actually send — how you ask a person (or an assistant) to add the words below to an app." },
+    {
+      "kind": "words",
+      "words": [
+        { "hanzi": "行", "pinyin": "xíng", "en": "all right, OK (also: to go)" },
+        { "hanzi": "好", "pinyin": "hǎo", "en": "good, OK" },
+        { "hanzi": "是", "pinyin": "shì", "en": "to be; yes, it is" },
+        { "hanzi": "对", "pinyin": "duì", "en": "correct, right" },
+        { "hanzi": "能", "pinyin": "néng", "en": "can, to be able to" },
+        { "hanzi": "告诉", "pinyin": "gàosu", "en": "to tell" },
+        { "hanzi": "说", "pinyin": "shuō", "en": "to say, to speak" },
+        { "hanzi": "怎么", "pinyin": "zěnme", "en": "how" },
+        { "hanzi": "请", "pinyin": "qǐng", "en": "please" },
+        { "hanzi": "加", "pinyin": "jiā", "en": "to add" },
+        { "hanzi": "到", "pinyin": "dào", "en": "to, into; to arrive" },
+        { "hanzi": "下面的", "pinyin": "xiàmiàn de", "en": "the following, the ones below" },
+        { "hanzi": "应用", "pinyin": "yìngyòng", "en": "app, application" },
+        { "hanzi": "看", "pinyin": "kàn", "en": "to look, to watch" },
+        { "hanzi": "检查", "pinyin": "jiǎnchá", "en": "to check, to inspect" }
+      ]
+    },
+    { "kind": "tip", "title": "把 puts the object first", "body": "请把下面的加到应用里 is literally \"please take the following and add it into the app\". 把 marks the thing being moved and the verb phrase follows it: 把 … 加 到 … 里. Learn it as a frame — 请把这个加到这里 (add this in here) works the same way." },
+    {
+      "kind": "build",
+      "en": "Can you tell me how …?",
+      "pinyin": "Nǐ néng gàosu wǒ zěnme … ma?",
+      "parts": [ "你", "能", "告诉", "我", "怎么" ],
+      "punct": "…吗？"
+    },
+    {
+      "kind": "build",
+      "en": "Please add … into ….",
+      "pinyin": "Qǐng bǎ … jiā dào … lǐ.",
+      "parts": [ "请", "把", "…", "加", "到", "…", "里" ]
+    },
+    {
+      "kind": "build",
+      "en": "Please add the following to the app: …",
+      "pinyin": "Qǐng bǎ xiàmiàn de jiā dào yìngyòng lǐ: …",
+      "parts": [ "请", "把", "下面的", "加", "到", "应用", "里" ],
+      "punct": "：…"
+    },
+    {
+      "kind": "build",
+      "en": "Please check this.",
+      "pinyin": "Qǐng jiǎnchá zhège.",
+      "parts": [ "请", "检查", "这个" ]
+    }
+  ]
 }
 ]

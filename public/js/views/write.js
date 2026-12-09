@@ -24,8 +24,17 @@ function markTarget(target, typed) {
   return out;
 }
 
-export default async function writeView(main, ctx) {
-  const cache = { word: null, sentence: null };
+export default async function writeView(main, ctx, params = []) {
+  const chapter = params[0] || null;
+  const cache = new Map();
+  let chapterLabel = '';
+  if (chapter) {
+    try {
+      const { chapters } = await api.get('/api/chapters');
+      const found = chapters.find((c) => c.id === chapter);
+      if (found) chapterLabel = found.zh;
+    } catch {}
+  }
   let lab = null;
   const state = { mode: 'word', i: 0, done: 0, items: [], total: 0 };
 
@@ -45,7 +54,12 @@ export default async function writeView(main, ctx) {
           'Recognising 保存 is easier than producing it. Here you type the characters with your own IME — the skill that makes a Chinese computer usable.'
         )
       ),
-      h('span', { class: 'chip jade' }, '电脑技能')
+      h('div', { class: 'row' },
+        chapter
+          ? h('a', { class: 'chip han', href: '#/write', title: 'All words' }, `${chapterLabel || chapter} ×`)
+          : null,
+        h('span', { class: 'chip jade' }, '电脑技能')
+      )
     ),
     tabs,
     body
@@ -72,12 +86,15 @@ export default async function writeView(main, ctx) {
           options: shuffle([x.answer, ...x.others]).slice(0, 4)
         }));
     }
-    if (!cache[mode]) {
-      const res = await api.get('/api/session?n=12&type=' + mode);
-      cache[mode] = res.cards;
+    const key = chapter ? `${mode}:${chapter}` : mode;
+    if (!cache.has(key)) {
+      const res = await api.get(
+        `/api/session?n=12&type=${mode}${chapter ? `&chapter=${encodeURIComponent(chapter)}` : ''}`
+      );
+      cache.set(key, res.cards);
     }
     // No pinyin on the prompt: copying the romanisation in green teaches nothing.
-    return cache[mode].map((c) => ({
+    return cache.get(key).map((c) => ({
       kind: 'type',
       prompt: c.en,
       target: c.hanzi,
@@ -311,7 +328,7 @@ export default async function writeView(main, ctx) {
               class: 'btn primary',
               type: 'button',
               onclick: () => {
-                cache.word = cache.sentence = null;
+                cache.clear();
                 state.i = 0;
                 state.done = 0;
                 draw();

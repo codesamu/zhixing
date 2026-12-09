@@ -1,4 +1,4 @@
-const CACHE = 'zhixing-v3';
+const CACHE = 'zhixing-v4';
 
 const ASSETS = [
   '/',
@@ -23,7 +23,8 @@ const ASSETS = [
   '/js/views/computer.js',
   '/js/views/speak.js',
   '/js/views/add.js',
-  '/js/views/progress.js'
+  '/js/views/progress.js',
+  '/js/views/dict.js'
 ];
 
 self.addEventListener('install', (event) => {

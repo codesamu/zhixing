@@ -3,8 +3,8 @@ import { store } from './store.js';
 import { content } from './content.js';
 import * as auth from './auth.js';
 import { schedule } from './srs.js';
+import { pickQueue, chapterOf } from './queue.js';
 
-const DAY = 86400000;
 const pad = (n) => String(n).padStart(2, '0');
 const dayKey = (t = Date.now()) => {
   const d = new Date(t);
@@ -16,7 +16,6 @@ const startOfDay = (t = Date.now()) => {
   return d.getTime();
 };
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-const dayNumber = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / DAY);
 
 function send(res, status, data, headers = {}) {
   const payload = JSON.stringify(data);
@@ -67,12 +66,6 @@ function countIntroducedToday() {
   return Object.values(store.state.review).filter((r) => r.introduced === today).length;
 }
 
-function rotate(list, by) {
-  if (!list.length) return list;
-  const k = ((by % list.length) + list.length) % list.length;
-  return list.slice(k).concat(list.slice(0, k));
-}
-
 function publicCard(card) {
   const st = store.state.review[card.id];
   return {
@@ -99,6 +92,82 @@ function counts() {
     due: cards.filter((c) => rev[c.id] && rev[c.id].due <= now).length,
     fresh: cards.filter((c) => !rev[c.id]).length,
     learned: cards.filter((c) => rev[c.id] && rev[c.id].interval >= 21).length
+  };
+}
+
+function chapterMeta() {
+  const rev = store.state.review;
+  const now = Date.now();
+  const byChapter = new Map();
+  for (const c of allCards()) {
+    const id = chapterOf(c);
+    if (!byChapter.has(id)) byChapter.set(id, []);
+    byChapter.get(id).push(c);
+  }
+  const countsFor = (cards) => ({
+    cards: cards.length,
+    seen: cards.filter((c) => rev[c.id]).length,
+    due: cards.filter((c) => rev[c.id] && rev[c.id].due <= now).length,
+    fresh: cards.filter((c) => !rev[c.id]).length
+  });
+
+  const out = content.basics.map((l) => ({
+    id: l.id,
+    num: l.num,
+    zh: l.zh,
+    title: l.title,
+    done: Boolean(store.state.basics[l.id]?.done),
+    ...countsFor(byChapter.get(l.id) || [])
+  }));
+
+  const extra = byChapter.get('extra') || [];
+  if (extra.length) {
+    out.push({ id: 'extra', num: '', zh: '电脑词', title: 'Computer & workplace words', done: false, ...countsFor(extra) });
+  }
+  const mine = byChapter.get('mine') || [];
+  if (mine.length) {
+    out.push({ id: 'mine', num: '', zh: '我的词', title: 'Your own words', done: false, ...countsFor(mine) });
+  }
+  return out;
+}
+
+function dictionary() {
+  const rev = store.state.review;
+  const rank = new Map(content.basics.map((l, i) => [l.id, i]));
+  const rankOf = (id) => rank.get(id) ?? (id === 'extra' ? 900 : 950);
+  const cards = allCards()
+    .slice()
+    .sort((a, b) =>
+      rankOf(chapterOf(a)) - rankOf(chapterOf(b)) ||
+      (a.order ?? 0) - (b.order ?? 0) ||
+      String(a.hanzi).localeCompare(String(b.hanzi))
+    );
+  const words = cards.map((c) => {
+    const st = rev[c.id] || null;
+    return {
+      id: c.id,
+      hanzi: c.hanzi,
+      pinyin: c.pinyin,
+      en: c.en,
+      type: c.type || 'word',
+      chapter: chapterOf(c),
+      tags: c.tags || [],
+      mine: Boolean(c.mine),
+      status: !st ? 'new' : st.interval >= 21 ? 'known' : 'learning',
+      reps: st?.reps ?? 0,
+      lapses: st?.lapses ?? 0,
+      last: st?.last ?? null,
+      due: st?.due ?? null
+    };
+  });
+  return {
+    words,
+    chapters: chapterMeta(),
+    counts: {
+      total: words.length,
+      learned: words.filter((w) => w.status !== 'new').length,
+      known: words.filter((w) => w.status === 'known').length
+    }
   };
 }
 
@@ -198,37 +267,18 @@ function bootstrap() {
 function session(url) {
   const n = clamp(parseInt(url.searchParams.get('n'), 10) || 20, 1, 60);
   const type = url.searchParams.get('type');
-  const now = Date.now();
+  const chapter = url.searchParams.get('chapter') || null;
   const pool = allCards().filter((c) => !type || (c.type || 'word') === type);
-  const rev = store.state.review;
+  const picked = pickQueue({
+    pool,
+    review: store.state.review,
+    n,
+    chapter,
+    now: Date.now(),
+    freshBudget: store.state.settings.newPerDay - countIntroducedToday()
+  });
 
-  const due = pool
-    .filter((c) => rev[c.id] && rev[c.id].due <= now)
-    .sort((a, b) => rev[a.id].due - rev[b.id].due);
-  // Course material first: the basics cards come in the order the lessons
-  // teach them, so a beginner meets 我 before 双击. Everything else keeps the
-  // daily rotation.
-  const unseen = pool.filter((c) => !rev[c.id]);
-  const freshAll = unseen
-    .filter((c) => c.level === 1)
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .concat(rotate(unseen.filter((c) => c.level !== 1), dayNumber()));
-  const budget = Math.max(0, store.state.settings.newPerDay - countIntroducedToday());
-  const fresh = freshAll.slice(0, budget);
-
-  const picks = due.slice(0, n);
-  for (const f of fresh) {
-    if (picks.length >= n) break;
-    picks.push(f);
-  }
-  // A quiet day with nothing due and no new budget left still deserves a
-  // session: fall back to the soonest cards.
-  if (!picks.length) {
-    const soon = pool.filter((c) => rev[c.id]).sort((a, b) => rev[a.id].due - rev[b.id].due).slice(0, Math.min(n, 8));
-    picks.push(...soon);
-  }
-
-  return { cards: picks.map(publicCard), due: due.length, fresh: fresh.length };
+  return { cards: picked.cards.map(publicCard), due: picked.due, fresh: picked.fresh, chapter };
 }
 
 async function login(req, res) {
@@ -430,6 +480,8 @@ const routes = [
     store.save();
     send(res, 200, { ok: true, done: store.state.basics });
   }],
+  ['GET', /^\/chapters$/, (req, res) => send(res, 200, { chapters: chapterMeta(), done: store.state.basics })],
+  ['GET', /^\/dictionary$/, (req, res) => send(res, 200, dictionary())],
   ['GET', /^\/dict$/, (req, res) => send(res, 200, { words: dictEntries() })],
   ['GET', /^\/cards$/, (req, res) => send(res, 200, { cards: allCards().map(publicCard) })],
   ['POST', /^\/cards$/, createCard],

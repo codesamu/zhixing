@@ -12,6 +12,7 @@ import speakView from './views/speak.js';
 import addView from './views/add.js';
 import progressView from './views/progress.js';
 import basicsView from './views/basics.js';
+import dictView from './views/dict.js';
 
 const NAV = [
   { id: 'today', label: 'Today', zh: '今天', icon: 'sun' },
@@ -19,6 +20,7 @@ const NAV = [
   { id: 'review', label: 'Review', zh: '复习', icon: 'layers' },
   { id: 'write', label: 'Type', zh: '打字', icon: 'keyboard' },
   { id: 'read', label: 'Read', zh: '阅读', icon: 'book' },
+  { id: 'dict', label: 'Words', zh: '词典', icon: 'words' },
   { id: 'computer', label: 'Computer', zh: '电脑', icon: 'monitor' },
   { id: 'speak', label: 'Speak', zh: '口语', icon: 'mic' },
   { id: 'add', label: 'Add', zh: '添加', icon: 'plus' },
@@ -31,6 +33,7 @@ const VIEWS = {
   review: reviewView,
   write: writeView,
   read: readView,
+  dict: dictView,
   computer: computerView,
   speak: speakView,
   add: addView,
