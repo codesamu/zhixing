@@ -1,4 +1,4 @@
-const CACHE = 'zhixing-v4';
+const CACHE = 'zhixing-v6';
 
 const ASSETS = [
   '/',

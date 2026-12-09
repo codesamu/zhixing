@@ -17,6 +17,15 @@ const startOfDay = (t = Date.now()) => {
 };
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
+/** How far out a grade puts a card, as the review buttons show it. */
+function nextLabel(days) {
+  if (days <= 1 / 48) return '10m';
+  if (days < 1) return `${Math.round(days * 24)}h`;
+  if (days < 30) return `${Math.round(days)}d`;
+  if (days < 365) return `${Math.round(days / 30)}mo`;
+  return '1y';
+}
+
 function send(res, status, data, headers = {}) {
   const payload = JSON.stringify(data);
   res.writeHead(status, {
@@ -61,11 +70,6 @@ function findCard(id) {
   return allCards().find((c) => c.id === id) || null;
 }
 
-function countIntroducedToday() {
-  const today = dayKey();
-  return Object.values(store.state.review).filter((r) => r.introduced === today).length;
-}
-
 function publicCard(card) {
   const st = store.state.review[card.id];
   return {
@@ -79,7 +83,12 @@ function publicCard(card) {
     isNew: !st,
     st: st
       ? { due: st.due, interval: st.interval, ease: st.ease, reps: st.reps, lapses: st.lapses, last: st.last }
-      : null
+      : null,
+    // What each grade would schedule — 忘了 / 有点难 / 记住了 / 很简单 have to look
+    // different, or the grade is just a mood.
+    preview: [0, 1, 2, 3].map((g) =>
+      nextLabel(schedule(st || { ease: 2.5, interval: 0, reps: 0, lapses: 0 }, g, Date.now()).interval)
+    )
   };
 }
 
@@ -269,13 +278,19 @@ function session(url) {
   const type = url.searchParams.get('type');
   const chapter = url.searchParams.get('chapter') || null;
   const pool = allCards().filter((c) => !type || (c.type || 'word') === type);
+  const doneLessons = new Set(
+    Object.keys(store.state.basics).filter((id) => store.state.basics[id]?.done)
+  );
   const picked = pickQueue({
     pool,
     review: store.state.review,
     n,
     chapter,
     now: Date.now(),
-    freshBudget: store.state.settings.newPerDay - countIntroducedToday()
+    // New words are always allowed: finishing a chapter means its words are in
+    // review, not queued behind a per-day cap.
+    freshBudget: Infinity,
+    unlocked: doneLessons
   });
 
   return { cards: picked.cards.map(publicCard), due: picked.due, fresh: picked.fresh, chapter };
@@ -415,7 +430,11 @@ async function settings(req, res) {
   const b = await body(req);
   const s = store.state.settings;
   if (b.goal != null) s.goal = clamp(parseInt(b.goal, 10) || 20, 5, 200);
-  if (b.newPerDay != null) s.newPerDay = clamp(parseInt(b.newPerDay, 10) || 8, 0, 50);
+  if (b.newPerDay != null) {
+    const n = parseInt(b.newPerDay, 10);
+    // 0 is a real choice (no new words today), not a missing value.
+    if (Number.isFinite(n)) s.newPerDay = clamp(n, 0, 50);
+  }
   if (b.theme === 'dark' || b.theme === 'light') s.theme = b.theme;
   if (b.rate != null) s.rate = clamp(Number(b.rate) || 0.9, 0.5, 1.3);
   if (typeof b.name === 'string') s.name = b.name.slice(0, 40);

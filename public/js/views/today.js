@@ -22,7 +22,7 @@ export default async function todayView(main, ctx) {
   );
 
   const due = data.counts.due;
-  const fresh = Math.min(data.counts.fresh, data.settings.newPerDay);
+  const fresh = data.counts.fresh;
   const doneToday = data.today.n;
   const goal = data.settings.goal;
   const name = data.settings.name ? `，${data.settings.name}` : '';

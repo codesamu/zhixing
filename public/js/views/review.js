@@ -103,7 +103,7 @@ export default async function reviewView(main, ctx, params = []) {
       stage,
       gradeRow,
       h('p', { class: 'tiny faint', style: { textAlign: 'center' } },
-        'read the characters, type the sound · space reveals · 1–4 grades'
+        'read the characters, type the sound · space reveals · 1–4 grades · the next interval is on each button'
       ),
       footer
     )
@@ -112,12 +112,13 @@ export default async function reviewView(main, ctx, params = []) {
   const card = () => cards[i];
 
   function showGrades() {
+    const c = card();
     gradeRow.hidden = false;
     gradeRow.replaceChildren(
       ...GRADES.map((g) =>
         h('button', { class: 'grade', type: 'button', dataset: { g: String(g.g) }, onclick: () => grade(g.g) },
           h('span', {}, g.label),
-          h('small', {}, g.sub)
+          h('small', {}, c?.preview?.[g.g] ? `${g.sub} · ${c.preview[g.g]}` : g.sub)
         )
       )
     );

@@ -63,6 +63,43 @@ test('with nothing due and no budget, the stalest cards cycle instead of the sam
   assert.ok(!second.cards.some((c) => first.cards.includes(c)));
 });
 
+test('finishing a lesson puts its unseen words into review past the daily budget', () => {
+  const pool = [
+    card('b1-w1', { lesson: 'b1', order: 0 }),
+    card('b1-w2', { lesson: 'b1', order: 1 }),
+    card('b2-w1', { lesson: 'b2', order: 2 }),
+    card('x1', { level: 2 })
+  ];
+  const q = pickQueue({ pool, review: {}, n: 20, freshBudget: 0, now: 0, unlocked: new Set(['b1']) });
+  assert.deepEqual(q.cards.map((c) => c.id), ['b1-w1', 'b1-w2']);
+});
+
+test('words from finished lessons come before other new words', () => {
+  const pool = [
+    card('b5-w1', { lesson: 'b5', order: 0 }),
+    card('b1-w1', { lesson: 'b1', order: 9 })
+  ];
+  const q = pickQueue({ pool, review: {}, n: 20, freshBudget: Infinity, now: 0, unlocked: new Set(['b1']) });
+  assert.deepEqual(q.cards.map((c) => c.id), ['b1-w1', 'b5-w1']);
+});
+
+test('a short due list is filled with other cards instead of replayed', () => {
+  const now = 100 * DAY;
+  const pool = Array.from({ length: 10 }, (_, i) => card(`c${i}`, { order: i }));
+  const review = {};
+  pool.forEach((c, i) => {
+    review[c.id] = {
+      due: i === 0 ? now - DAY : now + (i + 1) * DAY,
+      last: now - 2 * DAY,
+      interval: 3,
+      reps: 2
+    };
+  });
+  const q = pickQueue({ pool, review, n: 20, freshBudget: 0, now });
+  assert.equal(q.due, 1);
+  assert.deepEqual(q.cards.map((c) => c.id), ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']);
+});
+
 test('a card graded "again" is due again immediately, inside its chapter', () => {
   const pool = [card('b13-w1', { lesson: 'b13' }), card('b1-w1', { lesson: 'b1' })];
   const review = { 'b13-w1': { due: 0, last: 1, interval: 0, reps: 0, lapses: 1 } };

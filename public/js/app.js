@@ -157,7 +157,6 @@ function openSettings() {
   const s = { ...(app.settings || {}) };
   const nameI = h('input', { class: 'input', value: s.name || '', placeholder: 'Your name', maxlength: '40' });
   const goalI = h('input', { class: 'input', type: 'number', min: '5', max: '200', value: String(s.goal ?? 20) });
-  const newI = h('input', { class: 'input', type: 'number', min: '0', max: '50', value: String(s.newPerDay ?? 8) });
   const rateI = h('input', { class: 'input', type: 'range', min: '0.6', max: '1.2', step: '0.05', value: String(s.rate ?? 0.9) });
   const curI = h('input', { class: 'input', type: 'password', placeholder: 'Current passphrase', autocomplete: 'current-password' });
   const passI = h('input', { class: 'input', type: 'password', placeholder: 'New passphrase (leave blank to keep)', autocomplete: 'new-password' });
@@ -171,7 +170,10 @@ function openSettings() {
       h('div', { class: 'field' }, h('label', {}, 'Daily goal'), goalI)
     ),
     h('div', { class: 'form-grid' },
-      h('div', { class: 'field' }, h('label', {}, 'New cards / day'), newI),
+      h('div', { class: 'field' },
+        h('label', {}, 'New cards'),
+        h('p', { class: 'tiny faint' }, 'No daily cap — every word from a chapter you finish is in review.')
+      ),
       h('div', { class: 'field' }, h('label', {}, 'Speech speed'), rateI)
     ),
     h('hr', { class: 'divider' }),
@@ -193,7 +195,6 @@ function openSettings() {
     const payload = {
       name: nameI.value,
       goal: Number(goalI.value),
-      newPerDay: Number(newI.value),
       rate: Number(rateI.value)
     };
     if (passI.value) {

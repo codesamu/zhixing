@@ -35,11 +35,12 @@ function deriveBasicsCards() {
     seen.add(key);
     const existing = byHanzi.get(hanzi) || byHanzi.get(key);
     if (existing) {
-      if (existing.level !== 1) {
-        existing.level = 1;
-        existing.order = order++;
-        existing.lesson = card.lesson;
-      }
+      // Even a card that is already level 1 has to join the lesson that teaches
+      // it, or it stays in the loose "extra" chapter: 我 is taught in b2 yet
+      // showed up under 电脑词 and never in the b2 chip.
+      existing.level = 1;
+      existing.order = order++;
+      existing.lesson = card.lesson;
       return;
     }
     out.push({ ...card, level: 1, order: order++ });
