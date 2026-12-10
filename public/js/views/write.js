@@ -90,13 +90,16 @@ export default async function writeView(main, ctx, params = []) {
       `/api/write?n=12&mode=${mode}&seed=${seed}${chapter ? `&chapter=${encodeURIComponent(chapter)}` : ''}`
     );
     state.learned = res.learned || 0;
+    // What this mode can actually ask: words, sentences, or characters.
     state.eligible = res.pool ?? res.learned ?? 0;
     state.reason = res.reason || 'ok';
     if (mode === 'pick') {
       return (res.picks || []).map((p) => ({
         kind: 'pick',
         prompt: p.en,
-        sub: p.pinyin,
+        // Tone-less on purpose: the tones are part of what you have to know.
+        sub: p.sound,
+        pinyin: p.pinyin,
         target: p.target,
         options: shuffle(p.options),
         card: { id: p.id, hanzi: p.target, pinyin: p.pinyin, en: p.en }
@@ -127,7 +130,9 @@ export default async function writeView(main, ctx, params = []) {
       body.replaceChildren(h('div', { class: 'panel glass' }, h('p', {}, err.message)));
       return;
     }
-    scopeChip.textContent = state.learned ? `${state.learned} learned` : 'nothing learned yet';
+    scopeChip.textContent = state.eligible
+      ? `${state.eligible} learned`
+      : 'nothing learned yet';
 
     if (!items.length) {
       const chapterCta = chapter
@@ -141,8 +146,8 @@ export default async function writeView(main, ctx, params = []) {
         );
       } else if (state.reason === 'no-homophones') {
         emptyState(
-          'No sound-alikes yet',
-          'Pick-the-character needs two learned words that sound the same. A few more chapters in review and they appear.',
+          'Not enough characters yet',
+          'Pick-the-character needs two characters you have learned. A few more words in review and they appear.',
           [h('button', { class: 'btn primary', type: 'button', onclick: () => switchMode('word') }, 'Type words'), ...chapterCta]
         );
       } else {
@@ -377,7 +382,7 @@ export default async function writeView(main, ctx, params = []) {
         speak(item.target);
         feedback.replaceChildren(
           h('div', { class: `feedback ${ok ? 'ok' : 'bad'}` },
-            h('b', {}, ok ? '对 — that is the one.' : `应该是 ${item.target} · ${item.sub}`)
+            h('b', {}, ok ? '对 — that is the one.' : `应该是 ${item.target} · ${item.pinyin}`)
           ),
           h('div', { class: 'row', style: { justifyContent: 'flex-end' } },
             h('button', { class: 'btn primary', type: 'button', onclick: next }, state.i === state.items.length - 1 ? 'See results' : 'Next')
@@ -389,11 +394,12 @@ export default async function writeView(main, ctx, params = []) {
       body.replaceChildren(
         progressRow(),
         h('div', { class: 'panel glass stack', style: { padding: '28px' } },
-          h('p', { class: 'eyebrow' }, 'Same sound — which character?'),
+          h('p', { class: 'eyebrow' }, 'Which character goes with that sound?'),
           h('p', { style: { fontSize: '22px', fontWeight: '600' } }, item.prompt),
           h('p', { style: { color: 'var(--jade)', fontFamily: 'var(--mono)', fontSize: '15px' } }, item.sub),
+          h('p', { class: 'tiny faint' }, 'the sound, without the tone — you choose the character'),
           options,
-          h('p', { class: 'tiny faint' }, 'This is exactly the candidate list your IME shows. Meaning decides, not sound.'),
+          h('p', { class: 'tiny faint' }, 'Your IME lists these under the same letters. Meaning decides, not sound.'),
           feedback
         ),
         imeHelp()

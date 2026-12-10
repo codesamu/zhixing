@@ -4,7 +4,7 @@ import { content } from './content.js';
 import * as auth from './auth.js';
 import { schedule } from './srs.js';
 import { pickQueue, chapterOf } from './queue.js';
-import { buildTypingSession, homophonePicks } from './typing.js';
+import { buildTypingSession, homophonePicks, learnedSet, typedAtMap } from './typing.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const dayKey = (t = Date.now()) => {
@@ -309,7 +309,16 @@ function typing(url) {
   const mode = ['word', 'sentence', 'pick'].includes(asked) ? asked : 'word';
   const chapter = url.searchParams.get('chapter') || null;
   const seed = parseInt(url.searchParams.get('seed'), 10) || 0;
-  const base = { pool: allCards(), review: store.state.review, n, chapter, seed };
+  const attempts = store.state.attempts;
+  const base = {
+    pool: allCards(),
+    review: store.state.review,
+    n,
+    chapter,
+    seed,
+    learned: learnedSet({ review: store.state.review, attempts }),
+    typedAt: typedAtMap(attempts)
+  };
 
   if (mode === 'pick') {
     const res = homophonePicks(base);
