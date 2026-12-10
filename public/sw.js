@@ -1,4 +1,4 @@
-const CACHE = 'zhixing-v8';
+const CACHE = 'zhixing-v9';
 
 const ASSETS = [
   '/',
@@ -27,13 +27,25 @@ const ASSETS = [
   '/js/views/dict.js'
 ];
 
+// Code has to come from the network or a new deploy is invisible until the
+// service worker itself is replaced; images can come straight from the cache.
+const FRESH = (url) =>
+  url.pathname === '/' ||
+  url.pathname === '/index.html' ||
+  url.pathname.endsWith('.js') ||
+  url.pathname.endsWith('.css') ||
+  url.pathname === '/manifest.webmanifest';
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      // cache: 'reload' skips the browser's HTTP cache, and one missing asset
+      // must not fail the whole install and leave the old worker in charge.
+      .then((cache) =>
+        Promise.allSettled(ASSETS.map((u) => cache.add(new Request(u, { cache: 'reload' }))))
+      )
       .then(() => self.skipWaiting())
-      .catch(() => {})
   );
 });
 
@@ -55,6 +67,25 @@ self.addEventListener('fetch', (event) => {
   // Progress lives on the local server; never serve it from the cache.
   if (url.pathname.startsWith('/api/')) return;
 
+  if (FRESH(url)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches
+            .match(req)
+            .then((hit) => hit || (req.mode === 'navigate' ? caches.match('/index.html') : Response.error()))
+        )
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(req).then((hit) => {
       const network = fetch(req)
@@ -65,8 +96,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => hit || caches.match('/index.html'));
-
+        .catch(() => hit);
       return hit || network;
     })
   );

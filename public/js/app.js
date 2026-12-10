@@ -256,8 +256,22 @@ window.addEventListener('offline', netStatus);
 netStatus();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  // A new worker taking over means the code on the page is one deploy behind;
+  // reload once so the open app is the one the server is serving.
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker
+      .register('/sw.js')
+      // Ask for a new worker on every open: a deploy is otherwise only noticed
+      // when the browser happens to check on its own.
+      .then((reg) => reg.update())
+      .catch(() => {});
   });
 }
 
