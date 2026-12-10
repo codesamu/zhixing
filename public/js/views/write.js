@@ -307,9 +307,6 @@ export default async function writeView(main, ctx, params = []) {
           metaRow(item),
           h('p', { class: 'eyebrow' }, isSentence ? '听写 · type the whole sentence' : '从意思写汉字 · from meaning'),
           h('p', { style: { fontSize: 'clamp(21px, 3.2vw, 28px)', fontWeight: '600', lineHeight: '1.35' } }, item.prompt),
-          isSentence && item.card?.pinyin
-            ? h('p', { class: 'pinyin-answer', style: { fontSize: '16px' } }, item.card.pinyin)
-            : null,
           h('div', { class: 'row' },
             h('span', { class: 'tiny faint' }, '意思 → 汉字'),
             item.card ? speakButton(item.card.hanzi, 'icon-btn') : null,
