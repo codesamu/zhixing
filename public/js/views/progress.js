@@ -1,6 +1,7 @@
 import { api } from '../api.js';
 import { h, icon, barEl, speakButton } from '../ui.js';
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MODE_LABEL = {
   review: '复习 review',
   write: '打字 typing',
@@ -33,26 +34,64 @@ export default async function progressView(main, ctx) {
       stat(String(stats.total), 'total attempts')
     ),
 
-    h('section', { class: 'panel glass stack' },
-      h('div', { class: 'section-title' }, h('h2', {}, '最近三十天'), h('span', { class: 'zh' }, 'last 30 days')),
-      h('div', { class: 'heat' },
-        ...stats.series.map((d) =>
-          h('div', {
-            class: 'heat-cell',
-            dataset: { l: String(level(d.n)) },
-            title: `${d.key} · ${d.n} attempts · ${d.ok} correct`
-          })
+    (() => {
+      const cal = stats.calendar;
+      const start = new Date(`${cal.start}T00:00:00`);
+      const dayAt = (i) => {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        return d;
+      };
+      const keyAt = (d) =>
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+      // Month names sit on the column whose week the month starts in.
+      const months = [];
+      let seenMonth = -1;
+      for (let w = 0; w < 53; w++) {
+        const m = dayAt(w * 7).getMonth();
+        months.push(m !== seenMonth ? MONTHS[m] : '');
+        seenMonth = m;
+      }
+
+      const cells = cal.days.map(([n, ok], i) => {
+        const key = keyAt(dayAt(i));
+        const future = key > cal.today;
+        const dataset = { l: String(future ? 0 : level(n)) };
+        if (future) dataset.future = '1';
+        else if (key === cal.today) dataset.today = '1';
+        return h('i', {
+          class: 'heat-cell cal-cell',
+          dataset,
+          title: `${key} · ${n} attempts · ${ok} correct`
+        });
+      });
+      const active = cal.days.filter(([n]) => n > 0).length;
+
+      return h('section', { class: 'panel glass stack' },
+        h('div', { class: 'section-title' },
+          h('h2', {}, '打卡'),
+          h('span', { class: 'zh' }, `${active} active days · 🔥 ${stats.streak}`)
+        ),
+        h('div', { class: 'cal-scroll' },
+          h('div', { class: 'cal' },
+            h('div', { class: 'cal-days' }, ...['', '一', '', '三', '', '五', ''].map((t) => h('span', {}, t))),
+            h('div', { class: 'cal-main' },
+              h('div', { class: 'cal-months' }, ...months.map((m) => h('span', {}, m))),
+              h('div', { class: 'cal-grid' }, ...cells)
+            )
+          )
+        ),
+        h('div', { class: 'spread' },
+          h('span', { class: 'tiny faint' }, 'each square is a day you practised · today is outlined'),
+          h('div', { class: 'heat-legend' },
+            'less',
+            ...[0, 1, 2, 3, 4].map((l) => h('i', { dataset: { l: String(l) }, class: 'heat-cell', style: { width: '10px', height: '10px' } })),
+            'more'
+          )
         )
-      ),
-      h('div', { class: 'spread' },
-        h('span', { class: 'tiny faint' }, `${stats.series[0]?.label || ''} → today`),
-        h('div', { class: 'heat-legend' },
-          'less',
-          ...[0, 1, 2, 3, 4].map((l) => h('i', { dataset: { l: String(l) }, class: `heat-cell`, style: { width: '10px', height: '10px' } })),
-          'more'
-        )
-      )
-    ),
+      );
+    })(),
 
     h('div', { class: 'grid-2' },
       h('section', { class: 'panel glass stack' },

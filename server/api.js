@@ -222,6 +222,24 @@ function stats() {
     const k = dayKey(d);
     series.push({ key: k, label: `${d.getMonth() + 1}/${d.getDate()}`, ...(days[k] || { n: 0, ok: 0 }) });
   }
+
+  // A contribution grid: 53 Sunday-to-Saturday weeks, the last one holding
+  // today. Each cell is [attempts, correct] for that day.
+  const calendar = (() => {
+    const end = new Date();
+    end.setHours(0, 0, 0, 0);
+    end.setDate(end.getDate() - end.getDay());
+    const start = new Date(end);
+    start.setDate(start.getDate() - 52 * 7);
+    const cells = [];
+    for (let i = 0; i < 53 * 7; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const v = days[dayKey(d)];
+      cells.push(v ? [v.n, v.ok] : [0, 0]);
+    }
+    return { start: dayKey(start), today: dayKey(), days: cells };
+  })();
   const weak = Object.entries(store.state.review)
     .filter(([, r]) => r.lapses > 0)
     .sort((a, b) => b[1].lapses - a[1].lapses)
@@ -237,6 +255,7 @@ function stats() {
     today: { ...today, goal: store.state.settings.goal },
     streak: streakOf(days),
     series,
+    calendar,
     byMode: Object.entries(byMode).map(([mode, v]) => ({
       mode,
       n: v.n,
