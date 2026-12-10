@@ -26,18 +26,27 @@ function markTarget(target, typed) {
 
 export default async function writeView(main, ctx, params = []) {
   const chapter = params[0] || null;
-  const cache = new Map();
-  let chapterLabel = '';
-  if (chapter) {
-    try {
-      const { chapters } = await api.get('/api/chapters');
-      const found = chapters.find((c) => c.id === chapter);
-      if (found) chapterLabel = found.zh;
-    } catch {}
-  }
-  let lab = null;
-  const state = { mode: 'word', i: 0, done: 0, items: [], total: 0 };
+  const chapterMap = new Map();
+  let chapterZh = '';
+  try {
+    const { chapters } = await api.get('/api/chapters');
+    for (const c of chapters) chapterMap.set(c.id, c);
+    if (chapter) chapterZh = chapterMap.get(chapter)?.zh || chapter;
+  } catch {}
 
+  const state = {
+    mode: 'word',
+    i: 0,
+    done: 0,
+    items: [],
+    total: 0,
+    misses: [],
+    learned: 0,
+    eligible: 0,
+    reason: 'ok'
+  };
+
+  const scopeChip = h('span', { class: 'chip jade' }, '打字');
   const body = h('div', { class: 'stack' });
   const tabs = h('div', { class: 'tabs', role: 'tablist' },
     ...MODES.map((m) =>
@@ -51,14 +60,14 @@ export default async function writeView(main, ctx, params = []) {
         h('p', { class: 'eyebrow' }, '打字 · typing'),
         h('h1', {}, 'Write it on a keyboard'),
         h('p', { class: 'lede' },
-          'Recognising 保存 is easier than producing it. Here you type the characters with your own IME — the skill that makes a Chinese computer usable.'
+          'Only words you have already met in review. The meaning or the sound goes in front of you, the characters have to come out of your own IME.'
         )
       ),
       h('div', { class: 'row' },
         chapter
-          ? h('a', { class: 'chip han', href: '#/write', title: 'All words' }, `${chapterLabel || chapter} ×`)
+          ? h('a', { class: 'chip han', href: '#/write', title: 'All learned words' }, `${chapterZh} ×`)
           : null,
-        h('span', { class: 'chip jade' }, '电脑技能')
+        scopeChip
       )
     ),
     tabs,
@@ -66,66 +75,96 @@ export default async function writeView(main, ctx, params = []) {
   );
 
   function switchMode(id) {
+    if (state.mode === id && state.items.length) return;
     state.mode = id;
     state.i = 0;
     state.done = 0;
+    state.misses = [];
     tabs.querySelectorAll('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.id === id));
     draw();
   }
 
-  async function queue(mode) {
+  async function load(mode) {
+    const seed = Math.floor(Math.random() * 500);
+    const res = await api.get(
+      `/api/write?n=12&mode=${mode}&seed=${seed}${chapter ? `&chapter=${encodeURIComponent(chapter)}` : ''}`
+    );
+    state.learned = res.learned || 0;
+    state.eligible = res.pool ?? res.learned ?? 0;
+    state.reason = res.reason || 'ok';
     if (mode === 'pick') {
-      if (!lab) lab = await api.get('/api/lab');
-      return shuffle(lab.homophones)
-        .slice(0, 10)
-        .map((x) => ({
-          kind: 'pick',
-          prompt: x.en,
-          sub: `${x.pinyin} · ${x.tone}`,
-          target: x.answer,
-          options: shuffle([x.answer, ...x.others]).slice(0, 4)
-        }));
+      return (res.picks || []).map((p) => ({
+        kind: 'pick',
+        prompt: p.en,
+        sub: p.pinyin,
+        target: p.target,
+        options: shuffle(p.options),
+        card: { id: p.id, hanzi: p.target, pinyin: p.pinyin, en: p.en }
+      }));
     }
-    const key = chapter ? `${mode}:${chapter}` : mode;
-    if (!cache.has(key)) {
-      const res = await api.get(
-        `/api/session?n=12&type=${mode}${chapter ? `&chapter=${encodeURIComponent(chapter)}` : ''}`
-      );
-      cache.set(key, res.cards);
-    }
-    // No pinyin on the prompt: copying the romanisation in green teaches nothing.
-    return cache.get(key).map((c) => ({
-      kind: 'type',
-      prompt: c.en,
-      target: c.hanzi,
-      card: c
-    }));
+    return (res.cards || []).map((c) => ({ kind: 'type', prompt: c.en, target: c.hanzi, card: c }));
+  }
+
+  function emptyState(title, message, cta) {
+    body.replaceChildren(
+      h('div', { class: 'panel glass' },
+        h('div', { class: 'empty' },
+          h('div', { class: 'hanzi' }, '空'),
+          h('h2', {}, title),
+          h('p', { class: 'muted small' }, message),
+          h('div', { class: 'row', style: { justifyContent: 'center' } }, ...cta)
+        )
+      )
+    );
   }
 
   async function draw() {
     body.replaceChildren(h('div', { class: 'loading' }, '载入中'));
     let items;
     try {
-      items = await queue(state.mode);
+      items = await load(state.mode);
     } catch (err) {
       body.replaceChildren(h('div', { class: 'panel glass' }, h('p', {}, err.message)));
       return;
     }
+    scopeChip.textContent = state.learned ? `${state.learned} learned` : 'nothing learned yet';
+
     if (!items.length) {
-      body.replaceChildren(
-        h('div', { class: 'panel glass' },
-          h('div', { class: 'empty' },
-            h('div', { class: 'hanzi' }, '空'),
-            h('p', { class: 'muted small' }, 'Nothing queued for this mode yet. Add a phrase first.'),
-            h('button', { class: 'btn sm', type: 'button', onclick: () => ctx.navigate('add') }, 'Add a phrase')
-          )
-        )
-      );
+      const chapterCta = chapter
+        ? [h('button', { class: 'btn ghost', type: 'button', onclick: () => ctx.navigate(`review/${chapter}`) }, 'Review this chapter')]
+        : [];
+      if (state.reason === 'no-sentences') {
+        emptyState(
+          'No sentences yet',
+          'Sentences enter typing once they turn up in review. The word drill already uses everything you know.',
+          [h('button', { class: 'btn primary', type: 'button', onclick: () => switchMode('word') }, 'Type words'), ...chapterCta]
+        );
+      } else if (state.reason === 'no-homophones') {
+        emptyState(
+          'No sound-alikes yet',
+          'Pick-the-character needs two learned words that sound the same. A few more chapters in review and they appear.',
+          [h('button', { class: 'btn primary', type: 'button', onclick: () => switchMode('word') }, 'Type words'), ...chapterCta]
+        );
+      } else {
+        emptyState(
+          'Nothing to type yet',
+          chapter
+            ? 'This chapter has no words in review yet. Run its review first — typing only asks for words you have met.'
+            : 'Typing draws on words you have already met in review. Finish chapter 1 or run a review session, then come back.',
+          [
+            h('button', { class: 'btn primary', type: 'button', onclick: () => ctx.navigate(chapter ? `review/${chapter}` : 'review') }, 'Review now'),
+            chapter
+              ? null
+              : h('button', { class: 'btn ghost', type: 'button', onclick: () => ctx.navigate('basics') }, 'Start chapter 1')
+          ].filter(Boolean)
+        );
+      }
       return;
     }
+
     state.items = items;
     state.total = items.length;
-    state.i = Math.min(state.i, items.length - 1);
+    state.i = 0;
     paint();
   }
 
@@ -136,6 +175,15 @@ export default async function writeView(main, ctx, params = []) {
         h('span', { class: 'tiny faint' }, `${state.i + 1} / ${state.items.length}`)
       ),
       barEl(state.i, state.items.length)
+    );
+  }
+
+  function metaRow(item) {
+    const c = item.card || {};
+    const chap = chapterMap.get(c.chapter);
+    return h('div', { class: 'chip-row' },
+      chap ? h('span', { class: 'chip han' }, chap.num ? `第 ${Number(chap.num)} 课` : chap.zh) : null,
+      c.st ? h('span', { class: 'chip' }, `${c.st.reps} 次 · seen`) : null
     );
   }
 
@@ -168,6 +216,11 @@ export default async function writeView(main, ctx, params = []) {
       });
 
       const hint = h('span', { class: 'tiny faint' });
+      const showHint = () => {
+        if (!item.card?.pinyin) return;
+        hint.textContent = item.card.pinyin;
+        hint.className = 'pinyin-answer';
+      };
 
       const showResult = (ok, final, typed) => {
         const marks = markTarget(item.target, typed);
@@ -178,7 +231,10 @@ export default async function writeView(main, ctx, params = []) {
             h('div', { class: 'diff', style: { marginTop: '8px' } },
               chars.map((ch, idx) => h('span', { class: marks[idx] ? 'ok' : final ? 'bad' : 'miss' }, ch))
             ),
-            typed ? h('div', { class: 'said', style: { marginTop: '6px' } }, `你打的：${typed}`) : null
+            item.card?.pinyin
+              ? h('div', { class: 'said', style: { marginTop: '6px' } }, `${item.card.pinyin} · ${item.card.en}`)
+              : null,
+            typed ? h('div', { class: 'said', style: { marginTop: '4px' } }, `你打的：${typed}`) : null
           ),
           h('div', { class: 'row', style: { justifyContent: 'flex-end' } },
             final
@@ -212,9 +268,13 @@ export default async function writeView(main, ctx, params = []) {
         } else {
           tries += 1;
           input.classList.add('bad');
+          // The sound is the bridge back to the character: give it after the
+          // first miss, the full answer after the second.
+          showHint();
           if (tries >= 2) {
             finished = true;
             input.disabled = true;
+            if (item.card) state.misses.push(item.card);
             showResult(false, true, typed);
             feedback.querySelector('button')?.focus();
           } else {
@@ -234,21 +294,26 @@ export default async function writeView(main, ctx, params = []) {
         }
       });
 
+      const isSentence = item.card?.type === 'sentence';
+
       body.replaceChildren(
         progressRow(),
         h('div', { class: 'panel glass stack', style: { padding: '28px' } },
-          h('p', { class: 'eyebrow' }, 'Type this in Chinese'),
+          metaRow(item),
+          h('p', { class: 'eyebrow' }, isSentence ? '听写 · type the whole sentence' : '从意思写汉字 · from meaning'),
           h('p', { style: { fontSize: 'clamp(21px, 3.2vw, 28px)', fontWeight: '600', lineHeight: '1.35' } }, item.prompt),
+          isSentence && item.card?.pinyin
+            ? h('p', { class: 'pinyin-answer', style: { fontSize: '16px' } }, item.card.pinyin)
+            : null,
           h('div', { class: 'row' },
             h('span', { class: 'tiny faint' }, '意思 → 汉字'),
             item.card ? speakButton(item.card.hanzi, 'icon-btn') : null,
-            item.card
+            item.card?.pinyin
               ? h('button', {
                   class: 'btn ghost sm',
                   type: 'button',
                   onclick: (e) => {
-                    hint.textContent = item.card.pinyin;
-                    hint.className = 'pinyin-answer';
+                    showHint();
                     e.currentTarget.remove();
                   }
                 }, '拼音')
@@ -261,7 +326,25 @@ export default async function writeView(main, ctx, params = []) {
           ),
           h('div', { class: 'row' },
             h('button', { class: 'btn primary', type: 'button', onclick: check }, '检查 Check'),
-            h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { input.value = item.target; input.focus(); } }, 'Show answer'),
+            h('button', {
+              class: 'btn ghost sm',
+              type: 'button',
+              onclick: () => {
+                if (finished) return;
+                finished = true;
+                tries = 2;
+                input.value = item.target;
+                input.disabled = true;
+                if (!recorded) {
+                  record(item, false);
+                  recorded = true;
+                }
+                if (item.card) state.misses.push(item.card);
+                showHint();
+                showResult(false, true, '');
+                feedback.querySelector('button')?.focus();
+              }
+            }, 'Show answer'),
             h('span', { class: 'tiny faint', style: { marginLeft: 'auto' } }, 'Shift toggles 中/英')
           ),
           feedback
@@ -289,10 +372,13 @@ export default async function writeView(main, ctx, params = []) {
         });
         if (!ok) el.classList.add('wrong');
         else state.done += 1;
+        if (!ok && item.card) state.misses.push(item.card);
         record(item, ok);
         speak(item.target);
         feedback.replaceChildren(
-          h('div', { class: `feedback ${ok ? 'ok' : 'bad'}` }, ok ? '对 — that is the one.' : `应该是 ${item.target}`),
+          h('div', { class: `feedback ${ok ? 'ok' : 'bad'}` },
+            h('b', {}, ok ? '对 — that is the one.' : `应该是 ${item.target} · ${item.sub}`)
+          ),
           h('div', { class: 'row', style: { justifyContent: 'flex-end' } },
             h('button', { class: 'btn primary', type: 'button', onclick: next }, state.i === state.items.length - 1 ? 'See results' : 'Next')
           )
@@ -303,7 +389,7 @@ export default async function writeView(main, ctx, params = []) {
       body.replaceChildren(
         progressRow(),
         h('div', { class: 'panel glass stack', style: { padding: '28px' } },
-          h('p', { class: 'eyebrow' }, 'Same pinyin — which character?'),
+          h('p', { class: 'eyebrow' }, 'Same sound — which character?'),
           h('p', { style: { fontSize: '22px', fontWeight: '600' } }, item.prompt),
           h('p', { style: { color: 'var(--jade)', fontFamily: 'var(--mono)', fontSize: '15px' } }, item.sub),
           options,
@@ -317,25 +403,32 @@ export default async function writeView(main, ctx, params = []) {
 
   function summary() {
     const pct = state.total ? Math.round((state.done / state.total) * 100) : 0;
+    const misses = state.misses.slice(0, 8);
     body.replaceChildren(
-      h('div', { class: 'panel glass' },
+      h('div', { class: 'panel glass stack' },
         h('div', { class: 'empty' },
           h('div', { class: 'hanzi', style: { color: 'var(--jade)' } }, pct >= 70 ? '好' : '练'),
-          h('h2', {}, `${state.done} / ${state.total} typed correctly`),
-          h('p', { class: 'muted small' }, pct >= 70 ? 'Your IME is doing its job.' : 'What you missed is now in review.'),
+          h('h2', {}, `${state.done} / ${state.total} ${state.mode === 'pick' ? 'chosen' : 'typed'} correctly`),
+          h('p', { class: 'muted small' }, pct >= 70 ? 'Your IME is doing its job.' : 'What you missed stays in review.'),
+          misses.length
+            ? h('div', { class: 'chip-row', style: { justifyContent: 'center' } },
+                ...misses.map((c) =>
+                  h('span', { class: 'chip han', title: `${c.pinyin} · ${c.en}` }, c.hanzi)
+                )
+              )
+            : null,
           h('div', { class: 'row', style: { justifyContent: 'center' } },
             h('button', {
               class: 'btn primary',
               type: 'button',
               onclick: () => {
-                cache.clear();
-                state.i = 0;
                 state.done = 0;
+                state.misses = [];
                 draw();
               }
             }, 'Another set'),
             h('button', { class: 'btn', type: 'button', onclick: () => ctx.navigate('review') }, 'Review'),
-            h('button', { class: 'btn ghost', type: 'button', onclick: () => ctx.navigate('computer') }, 'Computer lab')
+            h('button', { class: 'btn ghost', type: 'button', onclick: () => ctx.navigate('dict') }, 'Words')
           )
         )
       )

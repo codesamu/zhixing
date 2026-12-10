@@ -4,6 +4,7 @@ import { content } from './content.js';
 import * as auth from './auth.js';
 import { schedule } from './srs.js';
 import { pickQueue, chapterOf } from './queue.js';
+import { buildTypingSession, homophonePicks } from './typing.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const dayKey = (t = Date.now()) => {
@@ -78,6 +79,7 @@ function publicCard(card) {
     pinyin: card.pinyin,
     en: card.en,
     type: card.type || 'word',
+    chapter: chapterOf(card),
     tags: card.tags || [],
     ex: card.ex || null,
     isNew: !st,
@@ -296,6 +298,34 @@ function session(url) {
   return { cards: picked.cards.map(publicCard), due: picked.due, fresh: picked.fresh, chapter };
 }
 
+/**
+ * Typing practice: a queue built only from cards that already have a review
+ * record. Nothing from a chapter still ahead of you can appear, which is the
+ * difference between "type what I know" and "type what I have never seen".
+ */
+function typing(url) {
+  const n = clamp(parseInt(url.searchParams.get('n'), 10) || 12, 1, 40);
+  const asked = url.searchParams.get('mode');
+  const mode = ['word', 'sentence', 'pick'].includes(asked) ? asked : 'word';
+  const chapter = url.searchParams.get('chapter') || null;
+  const seed = parseInt(url.searchParams.get('seed'), 10) || 0;
+  const base = { pool: allCards(), review: store.state.review, n, chapter, seed };
+
+  if (mode === 'pick') {
+    const res = homophonePicks(base);
+    return { mode, chapter, picks: res.items, learned: res.learned, pool: res.learned, reason: res.reason };
+  }
+  const res = buildTypingSession({ ...base, mode });
+  return {
+    mode,
+    chapter,
+    cards: res.cards.map(publicCard),
+    learned: res.learned,
+    pool: res.eligible,
+    reason: res.reason
+  };
+}
+
 async function login(req, res) {
   const ip = req.socket.remoteAddress || 'local';
   if (auth.tooManyFails(ip)) return send(res, 429, { error: 'Too many attempts. Wait ten minutes.' });
@@ -468,6 +498,7 @@ function exportAll(res) {
 const routes = [
   ['GET', /^\/bootstrap$/, (req, res) => send(res, 200, bootstrap())],
   ['GET', /^\/session$/, (req, res, url) => send(res, 200, session(url))],
+  ['GET', /^\/write$/, (req, res, url) => send(res, 200, typing(url))],
   ['POST', /^\/grade$/, grade],
   ['POST', /^\/attempt$/, attempt],
   ['GET', /^\/readings$/, (req, res) =>
