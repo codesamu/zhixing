@@ -1,5 +1,79 @@
 [
 {
+  "id": "t9",
+  "title": "你好，我叫…",
+  "scene": "开始",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "A first conversation: greetings, names, where you are from. Every line is something you can say today.",
+  "body": [
+    {"who": "小明", "text": "你好！"},
+    {"who": "安娜", "text": "你好！你叫什么名字？"},
+    {"who": "小明", "text": "我叫小明。你呢？"},
+    {"who": "安娜", "text": "我叫安娜。你是中国人吗？"},
+    {"who": "小明", "text": "不是，我是美国人。我学中文。"},
+    {"who": "安娜", "text": "你的中文很好！"},
+    {"who": "小明", "text": "谢谢！再见！"}
+  ],
+  "glossary": [
+    {"hanzi": "你好", "pinyin": "nǐ hǎo", "en": "hello"},
+    {"hanzi": "叫", "pinyin": "jiào", "en": "to be called"},
+    {"hanzi": "名字", "pinyin": "míngzi", "en": "name"},
+    {"hanzi": "中国", "pinyin": "Zhōngguó", "en": "China"},
+    {"hanzi": "美国", "pinyin": "Měiguó", "en": "America"},
+    {"hanzi": "中国人", "pinyin": "Zhōngguó rén", "en": "Chinese person"},
+    {"hanzi": "美国人", "pinyin": "Měiguó rén", "en": "American person"},
+    {"hanzi": "学", "pinyin": "xué", "en": "to study"},
+    {"hanzi": "中文", "pinyin": "Zhōngwén", "en": "Chinese (language)"},
+    {"hanzi": "很好", "pinyin": "hěn hǎo", "en": "very good"},
+    {"hanzi": "谢谢", "pinyin": "xièxie", "en": "thank you"},
+    {"hanzi": "再见", "pinyin": "zàijiàn", "en": "goodbye"}
+  ],
+  "quiz": [
+    {"q": "小明是哪国人？", "options": ["中国人", "美国人", "英国人", "日本人"], "answer": 1, "why": "“我是美国人” — I am American."},
+    {"q": "安娜问小明什么？", "options": ["他叫什么名字", "他住哪儿", "他几岁", "他有几个孩子"], "answer": 0, "why": "“你叫什么名字？” — what is your name?"},
+    {"q": "安娜说什么很好？", "options": ["小明的中文", "小明的名字", "美国", "咖啡"], "answer": 0, "why": "“你的中文很好！” — she says his Chinese is very good."}
+  ]
+},
+{
+  "id": "t10",
+  "title": "一杯咖啡",
+  "scene": "生活",
+  "level": "HSK 1",
+  "minutes": 2,
+  "intro": "Ordering at a café: size, price, and paying. Short, polite, and over in thirty seconds.",
+  "body": [
+    {"who": "服务员", "text": "你好，你要什么？"},
+    {"who": "我", "text": "我要一杯咖啡，谢谢。"},
+    {"who": "服务员", "text": "要大杯还是小杯？"},
+    {"who": "我", "text": "大杯。多少钱？"},
+    {"who": "服务员", "text": "二十块。"},
+    {"who": "我", "text": "好，给你钱。"},
+    {"who": "服务员", "text": "谢谢，请等一下。"},
+    {"who": "服务员", "text": "您的咖啡，请慢用。"}
+  ],
+  "glossary": [
+    {"hanzi": "服务员", "pinyin": "fúwùyuán", "en": "waiter, server"},
+    {"hanzi": "要", "pinyin": "yào", "en": "to want"},
+    {"hanzi": "一杯", "pinyin": "yì bēi", "en": "one cup"},
+    {"hanzi": "咖啡", "pinyin": "kāfēi", "en": "coffee"},
+    {"hanzi": "大杯", "pinyin": "dà bēi", "en": "large cup"},
+    {"hanzi": "小杯", "pinyin": "xiǎo bēi", "en": "small cup"},
+    {"hanzi": "还是", "pinyin": "háishi", "en": "or (in questions)"},
+    {"hanzi": "多少", "pinyin": "duōshao", "en": "how much"},
+    {"hanzi": "钱", "pinyin": "qián", "en": "money"},
+    {"hanzi": "块", "pinyin": "kuài", "en": "yuan (colloquial)"},
+    {"hanzi": "给", "pinyin": "gěi", "en": "to give"},
+    {"hanzi": "等一下", "pinyin": "děng yíxià", "en": "wait a moment"},
+    {"hanzi": "慢用", "pinyin": "màn yòng", "en": "enjoy (said when serving)"}
+  ],
+  "quiz": [
+    {"q": "他要什么？", "options": ["咖啡", "茶", "水", "可乐"], "answer": 0, "why": "“我要一杯咖啡” — a cup of coffee."},
+    {"q": "他要大杯还是小杯？", "options": ["小杯", "大杯", "两杯", "中杯"], "answer": 1, "why": "“大杯。” — large."},
+    {"q": "咖啡多少钱？", "options": ["十块", "十二块", "二十块", "两块"], "answer": 2, "why": "“二十块。” — twenty yuan."}
+  ]
+},
+{
   "id": "t1",
   "title": "微信：改会议时间",
   "scene": "工作",

@@ -14,30 +14,54 @@ async function library(main, ctx) {
   const { texts, readings } = await api.get('/api/readings');
   const done = texts.filter((t) => readings[t.id]?.done).length;
 
+  const cardOf = (t) =>
+    h('a', { class: 'list-item click', href: `#/read/${t.id}` },
+      h('span', { class: 'li-zh' }, t.title.slice(0, 2)),
+      h('span', { class: 'li-main' },
+        h('b', {}, t.title),
+        h('span', {}, t.intro)
+      ),
+      h('span', { class: 'row', style: { gap: '6px' } },
+        h('span', { class: 'chip han' }, t.scene),
+        h('span', { class: 'chip' }, t.level),
+        readings[t.id]?.done ? h('span', { class: 'chip jade' }, '✓') : null
+      )
+    );
+
+  // Reading starts where the learner is: HSK 1 sits at the top on its own so
+  // a beginner has somewhere to begin, and the real-life texts follow.
+  const groups = [
+    {
+      title: 'HSK 1 · 从零开始',
+      zh: 'start here',
+      intro: 'Short lines built from the basics — greetings, names, ordering.',
+      items: texts.filter((t) => /hsk\s*1\b/i.test(t.level))
+    },
+    {
+      title: 'HSK 2 and up · 真实材料',
+      zh: 'real life',
+      intro: 'Chats, emails, listings, dialogs — the language you will actually meet.',
+      items: texts.filter((t) => !/hsk\s*1\b/i.test(t.level))
+    }
+  ].filter((g) => g.items.length);
+
   main.replaceChildren(
     h('div', { class: 'page-head' },
       h('div', { class: 'stack', style: { gap: '4px' } },
         h('p', { class: 'eyebrow' }, '阅读 · reading'),
         h('h1', {}, 'Text you will actually meet'),
         h('p', { class: 'lede' },
-          'Chats, emails, listings, dialogs. Tap any word for its reading, and listen to any line. No pinyin layer — that is the point.'
+          'Tap any word for its reading, and listen to any line. No pinyin layer — that is the point.'
         )
       ),
       h('span', { class: 'chip jade' }, `${done} / ${texts.length} read`)
     ),
-    h('div', { class: 'list' },
-      ...texts.map((t) =>
-        h('a', { class: 'list-item click', href: `#/read/${t.id}` },
-          h('span', { class: 'li-zh' }, t.title.slice(0, 2)),
-          h('span', { class: 'li-main' },
-            h('b', {}, t.title),
-            h('span', {}, t.intro)
-          ),
-          h('span', { class: 'row', style: { gap: '6px' } },
-            h('span', { class: 'chip han' }, t.scene),
-            h('span', { class: 'chip' }, t.level),
-            readings[t.id]?.done ? h('span', { class: 'chip jade' }, '✓') : null
-          )
+    h('div', { class: 'stack', style: { gap: '24px' } },
+      ...groups.map((g) =>
+        h('section', { class: 'stack', style: { gap: '10px' } },
+          h('div', { class: 'section-title' }, h('h2', {}, g.title), h('span', { class: 'zh' }, g.zh)),
+          h('p', { class: 'lede', style: { margin: 0 } }, g.intro),
+          h('div', { class: 'list' }, ...g.items.map(cardOf))
         )
       )
     )

@@ -5,7 +5,10 @@
 :root {
   --sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto,
     "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --hanzi: "Kaiti SC", "STKaiti", "Songti SC", "Noto Serif SC", "Songti TC", serif;
+  /* System sans, so iPhone and macOS show the same clean PingFang rather
+     than macOS's Kaiti (which reads like handwriting on a small screen). */
+  --hanzi: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Source Han Sans SC", "Microsoft YaHei", sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --bg: #06110e;
