@@ -44,7 +44,7 @@ Share → Add to Home Screen. A service worker caches the shell so it opens offl
 | Computer | 电脑 | UI labels, 16 keyboard shortcuts, 8 error dialogs, a 10-point IME guide |
 | Speak | 口语 | Model audio, microphone check, per-character feedback |
 | Add | 添加 | Your own words and sentences, immediately in every mode |
-| Progress | 进度 | Streak, 30-day heatmap, accuracy by skill, leech list, JSON backup |
+| Progress | 进度 | HSK grade, streak, a year of days, accuracy by skill, leech list, JSON backup |
 
 The design brief: liquid glass panels with fluted (ribbed) glass accents, no images, no
 frameworks, no build step. Everything is hand-written CSS and vanilla ES modules.

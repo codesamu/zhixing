@@ -205,9 +205,31 @@ function streakOf(days) {
   return n;
 }
 
+// HSK 2.0 vocabulary, cumulative. A rough grade: what you can produce, set
+// against the number of words each level expects.
+const HSK_LADDER = [
+  { level: 1, words: 150 },
+  { level: 2, words: 300 },
+  { level: 3, words: 600 },
+  { level: 4, words: 1200 },
+  { level: 5, words: 2500 },
+  { level: 6, words: 5000 }
+];
+
+function hskOf(learnedWords) {
+  const reached = HSK_LADDER.filter((s) => learnedWords >= s.words).pop();
+  return {
+    learned: learnedWords,
+    level: reached ? reached.level : 0,
+    next: HSK_LADDER.find((s) => s.words > learnedWords) || null,
+    ladder: HSK_LADDER
+  };
+}
+
 function stats() {
   const attempts = store.state.attempts;
   const days = activity();
+  const learnedIds = learnedSet(store.state);
   const today = days[dayKey()] || { n: 0, ok: 0 };
   const byMode = {};
   for (const a of attempts) {
@@ -256,6 +278,8 @@ function stats() {
     streak: streakOf(days),
     series,
     calendar,
+    // Sentences do not move a vocabulary grade; words and phrases do.
+    hsk: hskOf(allCards().filter((c) => c.type !== 'sentence' && learnedIds.has(c.id)).length),
     byMode: Object.entries(byMode).map(([mode, v]) => ({
       mode,
       n: v.n,

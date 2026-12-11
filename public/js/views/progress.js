@@ -35,6 +35,34 @@ export default async function progressView(main, ctx) {
     ),
 
     (() => {
+      const hsk = stats.hsk;
+      const grade = hsk.level ? `HSK ${hsk.level}` : 'pre-HSK 1';
+      return h('section', { class: 'panel glass stack' },
+        h('div', { class: 'spread', style: { alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' } },
+          h('div', { class: 'stack', style: { gap: '2px' } },
+            h('p', { class: 'eyebrow' }, 'hsk · how far you are'),
+            h('div', { class: 'row', style: { gap: '10px', alignItems: 'baseline' } },
+              h('b', { style: { fontSize: '30px', lineHeight: '1' } }, grade),
+              h('span', { class: 'tiny faint' }, `${hsk.learned} words you can produce`)
+            )
+          ),
+          h('div', { class: 'row', style: { gap: '5px', flexWrap: 'wrap' } },
+            ...hsk.ladder.map((s) =>
+              h('span', { class: `chip${hsk.level >= s.level ? ' is-active' : ''}` }, `HSK ${s.level}`)
+            )
+          )
+        ),
+        barEl(hsk.learned, hsk.next ? hsk.next.words : Math.max(hsk.learned, 1)),
+        h('div', { class: 'spread', style: { flexWrap: 'wrap', gap: '8px' } },
+          h('span', { class: 'small' }, hsk.next
+            ? `${hsk.learned} of ${hsk.next.words} words for HSK ${hsk.next.level} — ${hsk.next.words - hsk.learned} to go`
+            : `${hsk.learned} words — the top of the HSK ladder`),
+          h('span', { class: 'tiny faint' }, 'words and phrases, not sentences')
+        )
+      );
+    })(),
+
+    (() => {
       const cal = stats.calendar;
       const start = new Date(`${cal.start}T00:00:00`);
       const dayAt = (i) => {
