@@ -50,7 +50,14 @@ function applyTheme(theme) {
 }
 
 const navigate = (path) => {
-  location.hash = `#/${path}`;
+  const next = `#/${path}`;
+  // Moving to the route we are already on fires no hashchange, so a button
+  // like "Another set" would do nothing. Route again by hand.
+  if (location.hash === next) {
+    route();
+    return;
+  }
+  location.hash = next;
 };
 
 async function reload() {
