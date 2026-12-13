@@ -277,6 +277,26 @@ p { margin: 0; }
 .section-title { display: flex; align-items: baseline; gap: 10px; }
 .section-title .zh { font-family: var(--hanzi); color: var(--faint); font-size: 13px; }
 
+/* ── dictionary groups ──────────────────────────────────────── */
+.dict-group { display: flex; flex-direction: column; gap: 10px; }
+.group-toggle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.group-toggle:hover h2 { color: var(--jade); }
+.group-toggle .chev { color: var(--faint); font-size: 11px; transition: transform 0.15s ease; }
+.dict-group.is-collapsed .chev { transform: rotate(-90deg); }
+
 .hero {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
