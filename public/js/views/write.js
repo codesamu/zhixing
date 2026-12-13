@@ -43,7 +43,9 @@ export default async function writeView(main, ctx, params = []) {
     misses: [],
     learned: 0,
     eligible: 0,
-    reason: 'ok'
+    reason: 'ok',
+    // Pick-the-character: the sound is a hint you can hide and bring back.
+    showPinyin: true
   };
 
   const scopeChip = h('span', { class: 'chip jade' }, '打字');
@@ -355,6 +357,34 @@ export default async function writeView(main, ctx, params = []) {
       );
       setTimeout(() => input.focus(), 30);
     } else {
+      const pinyinLine = h('p', {
+        style: {
+          color: 'var(--jade)',
+          fontFamily: 'var(--mono)',
+          fontSize: '15px',
+          display: state.showPinyin ? '' : 'none'
+        }
+      }, item.sub);
+      const caption = h('p', { class: 'tiny faint' });
+      const soundToggle = h('button', {
+        class: 'btn ghost sm',
+        type: 'button',
+        'aria-pressed': String(state.showPinyin),
+        onclick: (e) => {
+          state.showPinyin = !state.showPinyin;
+          pinyinLine.style.display = state.showPinyin ? '' : 'none';
+          e.currentTarget.setAttribute('aria-pressed', String(state.showPinyin));
+          setCaption();
+        }
+      });
+      const setCaption = () => {
+        caption.textContent = state.showPinyin
+          ? 'the sound, without the tone — you choose the character'
+          : 'pinyin hidden — choose from the meaning alone';
+        soundToggle.textContent = state.showPinyin ? '隐藏拼音' : '拼音';
+      };
+      setCaption();
+
       const options = h('div', { class: 'options' });
       const buttons = item.options.map((opt, idx) =>
         h('button', { class: 'option', type: 'button', onclick: (e) => choose(idx, e.currentTarget) },
@@ -391,10 +421,10 @@ export default async function writeView(main, ctx, params = []) {
       body.replaceChildren(
         progressRow(),
         h('div', { class: 'panel glass stack', style: { padding: '28px' } },
-          h('p', { class: 'eyebrow' }, 'Which character goes with that sound?'),
+          h('p', { class: 'eyebrow' }, '哪一个字 · which character?'),
           h('p', { style: { fontSize: '22px', fontWeight: '600' } }, item.prompt),
-          h('p', { style: { color: 'var(--jade)', fontFamily: 'var(--mono)', fontSize: '15px' } }, item.sub),
-          h('p', { class: 'tiny faint' }, 'the sound, without the tone — you choose the character'),
+          h('div', { class: 'row', style: { gap: '10px' } }, pinyinLine, soundToggle),
+          caption,
           options,
           h('p', { class: 'tiny faint' }, 'Your IME lists these under the same letters. Meaning decides, not sound.'),
           feedback

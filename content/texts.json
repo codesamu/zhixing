@@ -74,6 +74,145 @@
   ]
 },
 {
+  "id": "t11",
+  "title": "你好，谢谢",
+  "scene": "课堂",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "The first five minutes of a Chinese class: hello, your name, please sit, thank you, you're welcome.",
+  "body": [
+    {"who": "老师", "text": "你好！"},
+    {"who": "学生", "text": "老师好！"},
+    {"who": "老师", "text": "你叫什么名字？"},
+    {"who": "学生", "text": "我叫李明。"},
+    {"who": "老师", "text": "请坐。"},
+    {"who": "学生", "text": "谢谢！"},
+    {"who": "老师", "text": "不客气。"},
+    {"who": "学生", "text": "老师再见！"}
+  ],
+  "glossary": [
+    {"hanzi": "你好", "pinyin": "nǐ hǎo", "en": "hello"},
+    {"hanzi": "老师", "pinyin": "lǎoshī", "en": "teacher"},
+    {"hanzi": "学生", "pinyin": "xuésheng", "en": "student"},
+    {"hanzi": "叫", "pinyin": "jiào", "en": "to be called"},
+    {"hanzi": "名字", "pinyin": "míngzi", "en": "name"},
+    {"hanzi": "请", "pinyin": "qǐng", "en": "please"},
+    {"hanzi": "坐", "pinyin": "zuò", "en": "to sit"},
+    {"hanzi": "谢谢", "pinyin": "xièxie", "en": "thank you"},
+    {"hanzi": "不客气", "pinyin": "bú kèqi", "en": "you're welcome"},
+    {"hanzi": "再见", "pinyin": "zàijiàn", "en": "goodbye"}
+  ],
+  "quiz": [
+    {"q": "学生叫什么名字？", "options": ["李明", "王明", "安娜", "小明"], "answer": 0, "why": "“我叫李明。” — his name is Li Ming."},
+    {"q": "老师说“请坐”以后，学生说什么？", "options": ["对不起", "谢谢", "再见", "你好"], "answer": 1, "why": "“谢谢！” — he says thank you."},
+    {"q": "学生最后说什么？", "options": ["谢谢", "不客气", "老师再见", "请坐"], "answer": 2, "why": "“老师再见！” — goodbye, teacher."}
+  ]
+},
+{
+  "id": "t12",
+  "title": "你喝茶吗？",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "Tea or water, rice or nothing. Questions with 吗 and 呢, and the first 也.",
+  "body": [
+    {"who": "安娜", "text": "你喝茶吗？"},
+    {"who": "小明", "text": "不喝。我喝水。你呢？"},
+    {"who": "安娜", "text": "我喝茶。你吃米饭吗？"},
+    {"who": "小明", "text": "吃。我喜欢米饭。"},
+    {"who": "安娜", "text": "我也喜欢米饭。"},
+    {"who": "小明", "text": "好，我们吃饭！"},
+    {"who": "安娜", "text": "好！"}
+  ],
+  "glossary": [
+    {"hanzi": "茶", "pinyin": "chá", "en": "tea"},
+    {"hanzi": "喝", "pinyin": "hē", "en": "to drink"},
+    {"hanzi": "水", "pinyin": "shuǐ", "en": "water"},
+    {"hanzi": "吃", "pinyin": "chī", "en": "to eat"},
+    {"hanzi": "米饭", "pinyin": "mǐfàn", "en": "cooked rice"},
+    {"hanzi": "喜欢", "pinyin": "xǐhuan", "en": "to like"},
+    {"hanzi": "我们", "pinyin": "wǒmen", "en": "we, us"},
+    {"hanzi": "吗", "pinyin": "ma", "en": "question particle"},
+    {"hanzi": "呢", "pinyin": "ne", "en": "and you? (asks back)"},
+    {"hanzi": "也", "pinyin": "yě", "en": "also"}
+  ],
+  "quiz": [
+    {"q": "小明喝什么？", "options": ["茶", "水", "咖啡", "牛奶"], "answer": 1, "why": "“不喝。我喝水。” — he drinks water."},
+    {"q": "他们喜欢吃什么？", "options": ["米饭", "苹果", "菜", "面包"], "answer": 0, "why": "“我喜欢米饭”“我也喜欢米饭” — rice."},
+    {"q": "他们一起去做什么？", "options": ["喝茶", "吃饭", "学中文", "回家"], "answer": 1, "why": "“我们吃饭！” — let's eat."}
+  ]
+},
+{
+  "id": "t13",
+  "title": "这是我的家",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "Family, 这/那, 有 and 没有, and counting people and cats.",
+  "body": [
+    {"who": "小明", "text": "这是我的家。"},
+    {"who": "安娜", "text": "你家有几个人？"},
+    {"who": "小明", "text": "四个。爸爸、妈妈、姐姐和我。"},
+    {"who": "安娜", "text": "这是谁？"},
+    {"who": "小明", "text": "这是我爸爸。他很好。"},
+    {"who": "安娜", "text": "你有猫吗？"},
+    {"who": "小明", "text": "有。我有两只猫。"},
+    {"who": "安娜", "text": "我喜欢猫！"}
+  ],
+  "glossary": [
+    {"hanzi": "家", "pinyin": "jiā", "en": "home, family"},
+    {"hanzi": "这", "pinyin": "zhè", "en": "this"},
+    {"hanzi": "有", "pinyin": "yǒu", "en": "to have"},
+    {"hanzi": "几", "pinyin": "jǐ", "en": "how many"},
+    {"hanzi": "个", "pinyin": "gè", "en": "(counting word)"},
+    {"hanzi": "爸爸", "pinyin": "bàba", "en": "dad"},
+    {"hanzi": "妈妈", "pinyin": "māma", "en": "mum"},
+    {"hanzi": "姐姐", "pinyin": "jiějie", "en": "older sister"},
+    {"hanzi": "谁", "pinyin": "shéi", "en": "who"},
+    {"hanzi": "猫", "pinyin": "māo", "en": "cat"},
+    {"hanzi": "两", "pinyin": "liǎng", "en": "two (before a counting word)"}
+  ],
+  "quiz": [
+    {"q": "小明家有几口人？", "options": ["三个", "四个", "五个", "两个"], "answer": 1, "why": "“四个。爸爸、妈妈、姐姐和我。” — four."},
+    {"q": "小明有几只猫？", "options": ["一只", "两只", "三只", "没有猫"], "answer": 1, "why": "“我有两只猫。” — two cats."},
+    {"q": "安娜喜欢什么？", "options": ["猫", "狗", "鱼", "鸟"], "answer": 0, "why": "“我喜欢猫！” — she likes cats."}
+  ]
+},
+{
+  "id": "t14",
+  "title": "商店在哪儿？",
+  "scene": "街上",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "Asking where something is, then buying water. 请问, 在哪儿, 大 and 小.",
+  "body": [
+    {"who": "我", "text": "请问，商店在哪儿？"},
+    {"who": "店员", "text": "在那边。"},
+    {"who": "我", "text": "谢谢！商店大吗？"},
+    {"who": "店员", "text": "不大，很小。你要买什么？"},
+    {"who": "我", "text": "我要买水。"},
+    {"who": "店员", "text": "商店里有水。"},
+    {"who": "我", "text": "好，谢谢！再见！"}
+  ],
+  "glossary": [
+    {"hanzi": "请问", "pinyin": "qǐngwèn", "en": "excuse me, may I ask"},
+    {"hanzi": "商店", "pinyin": "shāngdiàn", "en": "shop"},
+    {"hanzi": "在", "pinyin": "zài", "en": "to be at"},
+    {"hanzi": "哪儿", "pinyin": "nǎr", "en": "where"},
+    {"hanzi": "那边", "pinyin": "nàbiān", "en": "over there"},
+    {"hanzi": "大", "pinyin": "dà", "en": "big"},
+    {"hanzi": "小", "pinyin": "xiǎo", "en": "small"},
+    {"hanzi": "要", "pinyin": "yào", "en": "to want"},
+    {"hanzi": "买", "pinyin": "mǎi", "en": "to buy"},
+    {"hanzi": "里", "pinyin": "lǐ", "en": "inside"}
+  ],
+  "quiz": [
+    {"q": "他要去哪儿？", "options": ["学校", "商店", "医院", "家"], "answer": 1, "why": "“商店在哪儿？” — he is looking for the shop."},
+    {"q": "商店大不大？", "options": ["很大", "不大，很小", "不大也不小", "没说"], "answer": 1, "why": "“不大，很小。” — not big, very small."},
+    {"q": "他要买什么？", "options": ["水", "茶", "书", "苹果"], "answer": 0, "why": "“我要买水。” — water."}
+  ]
+},
+{
   "id": "t1",
   "title": "微信：改会议时间",
   "scene": "工作",
