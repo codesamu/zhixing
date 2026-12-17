@@ -461,5 +461,148 @@
     {"q": "晚点多长时间？", "options": ["15分钟", "40分钟", "20分钟", "1小时"], "answer": 1, "why": "“晚点约 40 分钟”."},
     {"q": "改签要钱吗？", "options": ["要", "不要，免费", "一半", "没说"], "answer": 1, "why": "“免费改签” — free of charge."}
   ]
+},
+{
+  "id": "t15",
+  "title": "我的猫",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "A short piece about a cat at home: what it looks like, what it likes, and where it sleeps. Mostly basics 1–9 words.",
+  "body": [
+    {"who": "我", "text": "我有一只猫。"},
+    {"who": "我", "text": "它很小，是白色的。"},
+    {"who": "我", "text": "我很喜欢它，它也很喜欢我。"},
+    {"who": "我", "text": "它喜欢吃鱼，也喜欢喝牛奶。"},
+    {"who": "我", "text": "它不吃米饭。"},
+    {"who": "我", "text": "晚上，它在我的床上。"},
+    {"who": "我", "text": "你喜欢猫吗？"}
+  ],
+  "glossary": [
+    {"hanzi": "猫", "pinyin": "māo", "en": "cat"},
+    {"hanzi": "只", "pinyin": "zhī", "en": "measure word for animals"},
+    {"hanzi": "它", "pinyin": "tā", "en": "it"},
+    {"hanzi": "白", "pinyin": "bái", "en": "white"},
+    {"hanzi": "鱼", "pinyin": "yú", "en": "fish"},
+    {"hanzi": "牛奶", "pinyin": "niúnǎi", "en": "milk"},
+    {"hanzi": "米饭", "pinyin": "mǐfàn", "en": "cooked rice"},
+    {"hanzi": "喜欢", "pinyin": "xǐhuan", "en": "to like"},
+    {"hanzi": "晚上", "pinyin": "wǎnshang", "en": "evening"},
+    {"hanzi": "床上", "pinyin": "chuáng shang", "en": "on the bed"}
+  ],
+  "quiz": [
+    {"q": "我的猫大吗？", "options": ["很大", "很小", "不大不小", "没有猫"], "answer": 1, "why": "“它很小” — it is small."},
+    {"q": "猫喜欢吃什么？", "options": ["米饭", "水果", "鱼和牛奶", "咖啡"], "answer": 2, "why": "“它喜欢吃鱼，也喜欢喝牛奶。” — fish and milk."},
+    {"q": "晚上，猫在哪儿？", "options": ["学校", "商店", "我的床上", "公司"], "answer": 2, "why": "“晚上，它在我的床上。” — on my bed."}
+  ]
+},
+{
+  "id": "t16",
+  "title": "现在几点了？",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "Ask the time and the day, then make a plan for tomorrow. Almost every word is from basics 1–10.",
+  "body": [
+    {"who": "安娜", "text": "小明，现在几点？"},
+    {"who": "小明", "text": "现在三点。"},
+    {"who": "安娜", "text": "今天星期几？"},
+    {"who": "小明", "text": "今天星期五。"},
+    {"who": "安娜", "text": "我明天去北京。你呢？"},
+    {"who": "小明", "text": "我明天去学校。你几点去？"},
+    {"who": "安娜", "text": "早上八点。"},
+    {"who": "小明", "text": "好，我们明天见！"},
+    {"who": "安娜", "text": "明天见！"}
+  ],
+  "glossary": [
+    {"hanzi": "现在", "pinyin": "xiànzài", "en": "now"},
+    {"hanzi": "点", "pinyin": "diǎn", "en": "o'clock"},
+    {"hanzi": "几点", "pinyin": "jǐ diǎn", "en": "what time"},
+    {"hanzi": "今天", "pinyin": "jīntiān", "en": "today"},
+    {"hanzi": "星期", "pinyin": "xīngqī", "en": "week"},
+    {"hanzi": "星期五", "pinyin": "xīngqīwǔ", "en": "Friday"},
+    {"hanzi": "明天", "pinyin": "míngtiān", "en": "tomorrow"},
+    {"hanzi": "北京", "pinyin": "Běijīng", "en": "Beijing"},
+    {"hanzi": "学校", "pinyin": "xuéxiào", "en": "school"},
+    {"hanzi": "早上", "pinyin": "zǎoshang", "en": "morning"},
+    {"hanzi": "见", "pinyin": "jiàn", "en": "to see / meet"}
+  ],
+  "quiz": [
+    {"q": "现在几点？", "options": ["两点", "三点", "八点", "五点"], "answer": 1, "why": "“现在三点。” — three o'clock."},
+    {"q": "今天星期几？", "options": ["星期一", "星期三", "星期五", "星期天"], "answer": 2, "why": "“今天星期五。” — Friday."},
+    {"q": "安娜几点去北京？", "options": ["早上八点", "下午三点", "晚上八点", "明天晚上"], "answer": 0, "why": "“早上八点。” — eight in the morning."}
+  ]
+},
+{
+  "id": "t17",
+  "title": "我的朋友",
+  "scene": "学校",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "A friend, his cats, and an afternoon at my home. Mostly words from basics 1–10, with 只 for animals and 来 (to come).",
+  "body": [
+    {"who": "我", "text": "我有一个好朋友。"},
+    {"who": "我", "text": "他叫王明。"},
+    {"who": "我", "text": "他是学生。"},
+    {"who": "我", "text": "他有两只猫，我有一只狗。"},
+    {"who": "我", "text": "他喜欢喝茶，我喜欢喝咖啡。"},
+    {"who": "我", "text": "我们都喜欢吃米饭。"},
+    {"who": "我", "text": "今天他来我家。"},
+    {"who": "我", "text": "他喜欢我的狗，我也喜欢他的猫。"},
+    {"who": "我", "text": "明天我们去学校。再见！"}
+  ],
+  "glossary": [
+    {"hanzi": "好朋友", "pinyin": "hǎo péngyou", "en": "good friend"},
+    {"hanzi": "学生", "pinyin": "xuésheng", "en": "student"},
+    {"hanzi": "只", "pinyin": "zhī", "en": "measure word for animals"},
+    {"hanzi": "两", "pinyin": "liǎng", "en": "two (before a measure word)"},
+    {"hanzi": "狗", "pinyin": "gǒu", "en": "dog"},
+    {"hanzi": "茶", "pinyin": "chá", "en": "tea"},
+    {"hanzi": "咖啡", "pinyin": "kāfēi", "en": "coffee"},
+    {"hanzi": "米饭", "pinyin": "mǐfàn", "en": "cooked rice"},
+    {"hanzi": "来", "pinyin": "lái", "en": "to come"},
+    {"hanzi": "学校", "pinyin": "xuéxiào", "en": "school"},
+    {"hanzi": "再见", "pinyin": "zàijiàn", "en": "goodbye"}
+  ],
+  "quiz": [
+    {"q": "王明有几只猫？", "options": ["一只", "两只", "三只", "没有猫"], "answer": 1, "why": "“他有两只猫。” — two cats."},
+    {"q": "“我”喜欢喝什么？", "options": ["茶", "咖啡", "牛奶", "水"], "answer": 1, "why": "“我喜欢喝咖啡。” — coffee."},
+    {"q": "今天王明去哪儿？", "options": ["学校", "我家", "北京", "商店"], "answer": 1, "why": "“今天他来我家。” — to my home."}
+  ]
+},
+{
+  "id": "t18",
+  "title": "我的一天",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "One day from morning to evening: school, home, tea. Uses the time words 早上, 下午 and 晚上.",
+  "body": [
+    {"who": "我", "text": "今天星期五。"},
+    {"who": "我", "text": "早上八点，我去学校。"},
+    {"who": "我", "text": "我在学校见老师，也见朋友。"},
+    {"who": "我", "text": "下午三点，我回家。"},
+    {"who": "我", "text": "我和我的猫都在家。"},
+    {"who": "我", "text": "晚上，我吃米饭，喝茶。"},
+    {"who": "我", "text": "晚上十点，我很累。"},
+    {"who": "我", "text": "我的猫也很累！"}
+  ],
+  "glossary": [
+    {"hanzi": "早上", "pinyin": "zǎoshang", "en": "morning"},
+    {"hanzi": "下午", "pinyin": "xiàwǔ", "en": "afternoon"},
+    {"hanzi": "晚上", "pinyin": "wǎnshang", "en": "evening"},
+    {"hanzi": "回", "pinyin": "huí", "en": "to return"},
+    {"hanzi": "回家", "pinyin": "huí jiā", "en": "to go home"},
+    {"hanzi": "和", "pinyin": "hé", "en": "and, with"},
+    {"hanzi": "见", "pinyin": "jiàn", "en": "to see / meet"},
+    {"hanzi": "米饭", "pinyin": "mǐfàn", "en": "cooked rice"},
+    {"hanzi": "累", "pinyin": "lèi", "en": "tired"},
+    {"hanzi": "猫", "pinyin": "māo", "en": "cat"}
+  ],
+  "quiz": [
+    {"q": "今天星期几？", "options": ["星期三", "星期五", "星期天", "星期一"], "answer": 1, "why": "“今天星期五。” — Friday."},
+    {"q": "下午三点，他去哪儿？", "options": ["学校", "家", "商店", "北京"], "answer": 1, "why": "“下午三点，我回家。” — home."},
+    {"q": "晚上十点，谁很累？", "options": ["老师", "朋友", "我和我的猫", "妈妈"], "answer": 2, "why": "“我很累。我的猫也很累！” — me and my cat."}
+  ]
 }
 ]
