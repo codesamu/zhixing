@@ -1,10 +1,14 @@
-const CACHE = 'zhixing-v15';
+const CACHE = 'zhixing-v16';
 
 const ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/manifest.webmanifest',
+  '/favicon.ico',
+  '/favicon.svg',
+  '/icons/icon-32.png',
+  '/icons/icon-180.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/js/app.js',

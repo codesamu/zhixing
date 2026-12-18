@@ -136,8 +136,31 @@ function render(size) {
   return png(size, size, buf);
 }
 
-for (const size of [180, 192, 512]) {
+for (const size of [32, 180, 192, 512]) {
   const file = path.join(OUT, `icon-${size}.png`);
   fs.writeFileSync(file, render(size));
   console.log(`wrote ${path.relative(process.cwd(), file)} (${size}×${size})`);
 }
+
+// favicon.ico at the site root: classic browsers ask for it by name. One
+// 32×32 entry, PNG-compressed inside the ICO container (supported everywhere).
+function ico(pngBuf, size) {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(1, 4);
+  const entry = Buffer.alloc(16);
+  entry[0] = size >= 256 ? 0 : size;
+  entry[1] = size >= 256 ? 0 : size;
+  entry[2] = 0;
+  entry[3] = 0;
+  entry.writeUInt16LE(1, 4);
+  entry.writeUInt16LE(32, 6);
+  entry.writeUInt32LE(pngBuf.length, 8);
+  entry.writeUInt32LE(22, 12);
+  return Buffer.concat([header, entry, pngBuf]);
+}
+
+const icoFile = path.resolve(OUT, '..', 'favicon.ico');
+fs.writeFileSync(icoFile, ico(render(32), 32));
+console.log(`wrote ${path.relative(process.cwd(), icoFile)} (32×32)`);
