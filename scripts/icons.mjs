@@ -106,7 +106,7 @@ function sample(x, y, size) {
   return [Math.min(255, r), Math.min(255, g), Math.min(255, b), 1];
 }
 
-function render(size) {
+function pixels(size) {
   const buf = Buffer.alloc(size * size * 4);
   const ss = 2;
   for (let y = 0; y < size; y++) {
@@ -133,7 +133,11 @@ function render(size) {
       buf[i + 3] = clamp((a / n) * 255);
     }
   }
-  return png(size, size, buf);
+  return buf;
+}
+
+function render(size) {
+  return png(size, size, pixels(size));
 }
 
 for (const size of [32, 180, 192, 512]) {
@@ -142,25 +146,70 @@ for (const size of [32, 180, 192, 512]) {
   console.log(`wrote ${path.relative(process.cwd(), file)} (${size}×${size})`);
 }
 
-// favicon.ico at the site root: classic browsers ask for it by name. One
-// 32×32 entry, PNG-compressed inside the ICO container (supported everywhere).
-function ico(pngBuf, size) {
+// favicon.ico at the site root: classic browsers ask for it by name. Use
+// uncompressed 32-bit BMP entries, not PNG-inside-ICO: Safari-like browsers
+// cannot decode PNG-in-ICO and fall back to a letter tile.
+function bmpEntry(size) {
+  const rgba = pixels(size);
+  const hdr = Buffer.alloc(40);
+  hdr.writeUInt32LE(40, 0);
+  hdr.writeInt32LE(size, 4);
+  hdr.writeInt32LE(size * 2, 8); // height covers XOR mask + AND mask
+  hdr.writeUInt16LE(1, 12);
+  hdr.writeUInt16LE(32, 14);
+  hdr.writeUInt32LE(size * size * 4, 20);
+  const xor = Buffer.alloc(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    const sy = size - 1 - y;
+    for (let x = 0; x < size; x++) {
+      const si = (sy * size + x) * 4;
+      const di = (y * size + x) * 4;
+      xor[di] = rgba[si + 2];
+      xor[di + 1] = rgba[si + 1];
+      xor[di + 2] = rgba[si];
+      xor[di + 3] = rgba[si + 3];
+    }
+  }
+  const andRow = Math.ceil(size / 32) * 4;
+  const andMask = Buffer.alloc(andRow * size);
+  for (let y = 0; y < size; y++) {
+    const sy = size - 1 - y;
+    for (let x = 0; x < size; x++) {
+      if (rgba[(sy * size + x) * 4 + 3] < 128) andMask[y * andRow + (x >> 3)] |= 0x80 >> (x & 7);
+    }
+  }
+  return Buffer.concat([hdr, xor, andMask]);
+}
+
+function ico(entries) {
   const header = Buffer.alloc(6);
   header.writeUInt16LE(0, 0);
   header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(1, 4);
-  const entry = Buffer.alloc(16);
-  entry[0] = size >= 256 ? 0 : size;
-  entry[1] = size >= 256 ? 0 : size;
-  entry[2] = 0;
-  entry[3] = 0;
-  entry.writeUInt16LE(1, 4);
-  entry.writeUInt16LE(32, 6);
-  entry.writeUInt32LE(pngBuf.length, 8);
-  entry.writeUInt32LE(22, 12);
-  return Buffer.concat([header, entry, pngBuf]);
+  header.writeUInt16LE(entries.length, 4);
+  const parts = [header];
+  const images = [];
+  let offset = 6 + entries.length * 16;
+  for (const { size, img } of entries) {
+    const entry = Buffer.alloc(16);
+    entry[0] = size >= 256 ? 0 : size;
+    entry[1] = size >= 256 ? 0 : size;
+    entry.writeUInt16LE(1, 4);
+    entry.writeUInt16LE(32, 6);
+    entry.writeUInt32LE(img.length, 8);
+    entry.writeUInt32LE(offset, 12);
+    offset += img.length;
+    parts.push(entry);
+    images.push(img);
+  }
+  return Buffer.concat([...parts, ...images]);
 }
 
 const icoFile = path.resolve(OUT, '..', 'favicon.ico');
-fs.writeFileSync(icoFile, ico(render(32), 32));
-console.log(`wrote ${path.relative(process.cwd(), icoFile)} (32×32)`);
+fs.writeFileSync(
+  icoFile,
+  ico([
+    { size: 16, img: bmpEntry(16) },
+    { size: 32, img: bmpEntry(32) }
+  ])
+);
+console.log(`wrote ${path.relative(process.cwd(), icoFile)} (16×16, 32×32 BMP)`);
