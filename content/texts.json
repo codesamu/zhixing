@@ -604,5 +604,299 @@
     {"q": "下午三点，他去哪儿？", "options": ["学校", "家", "商店", "北京"], "answer": 1, "why": "“下午三点，我回家。” — home."},
     {"q": "晚上十点，谁很累？", "options": ["老师", "朋友", "我和我的猫", "妈妈"], "answer": 2, "why": "“我很累。我的猫也很累！” — me and my cat."}
   ]
+},
+{
+  "id": "t19",
+  "title": "早上好",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "A morning hello between two students: busy or not, and going to school together. Basics 1–3 words only.",
+  "body": [
+    {"who": "我", "text": "早上好！"},
+    {"who": "安娜", "text": "早上好！你忙吗？"},
+    {"who": "我", "text": "我不忙。你忙吗？"},
+    {"who": "安娜", "text": "我很忙。我要去学校。"},
+    {"who": "我", "text": "我也要去学校。我们一起去学校。"},
+    {"who": "安娜", "text": "好！"}
+  ],
+  "glossary": [
+    {"hanzi": "早上好", "pinyin": "zǎoshang hǎo", "en": "good morning"},
+    {"hanzi": "忙", "pinyin": "máng", "en": "busy"},
+    {"hanzi": "一起", "pinyin": "yìqǐ", "en": "together"},
+    {"hanzi": "学校", "pinyin": "xuéxiào", "en": "school"},
+    {"hanzi": "去", "pinyin": "qù", "en": "to go"},
+    {"hanzi": "要", "pinyin": "yào", "en": "to want, need"}
+  ],
+  "quiz": [
+    {"q": "早上，安娜忙吗？", "options": ["不忙", "很忙", "不知道", "很累"], "answer": 1, "why": "“我很忙。” — I am busy."},
+    {"q": "他们要去哪儿？", "options": ["学校", "商店", "家", "北京"], "answer": 0, "why": "“我要去学校。” — to school."},
+    {"q": "他们一起去吗？", "options": ["一起去", "不一起去", "安娜不去", "下午去"], "answer": 0, "why": "“我们一起去学校。” — together."}
+  ]
+},
+{
+  "id": "t20",
+  "title": "我买水果",
+  "scene": "商店",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "At a shop: ask for fruit, hear the price, and buy two. Basics 4, 8 and 12 words.",
+  "body": [
+    {"who": "我", "text": "你好，我要买水果。"},
+    {"who": "店员", "text": "好。你要什么水果？"},
+    {"who": "我", "text": "我要苹果。多少钱？"},
+    {"who": "店员", "text": "五块。"},
+    {"who": "我", "text": "便宜！我要两个。"},
+    {"who": "店员", "text": "好，给你。"},
+    {"who": "我", "text": "谢谢你！再见！"}
+  ],
+  "glossary": [
+    {"hanzi": "店员", "pinyin": "diànyuán", "en": "shop assistant"},
+    {"hanzi": "水果", "pinyin": "shuǐguǒ", "en": "fruit"},
+    {"hanzi": "苹果", "pinyin": "píngguǒ", "en": "apple"},
+    {"hanzi": "买", "pinyin": "mǎi", "en": "to buy"},
+    {"hanzi": "多少钱", "pinyin": "duōshao qián", "en": "how much (price)"},
+    {"hanzi": "块", "pinyin": "kuài", "en": "yuan (colloquial)"},
+    {"hanzi": "便宜", "pinyin": "piányi", "en": "cheap"},
+    {"hanzi": "两个", "pinyin": "liǎng ge", "en": "two (of something)"},
+    {"hanzi": "给", "pinyin": "gěi", "en": "to give"},
+    {"hanzi": "谢谢", "pinyin": "xièxie", "en": "thank you"},
+    {"hanzi": "再见", "pinyin": "zàijiàn", "en": "goodbye"}
+  ],
+  "quiz": [
+    {"q": "他要买什么？", "options": ["水果", "茶", "书", "手机"], "answer": 0, "why": "“我要买水果。” — fruit."},
+    {"q": "苹果多少钱？", "options": ["五块", "十块", "两块", "二十块"], "answer": 0, "why": "“五块。” — five yuan."},
+    {"q": "他要几个苹果？", "options": ["一个", "两个", "三个", "四个"], "answer": 1, "why": "“我要两个。” — two."}
+  ]
+},
+{
+  "id": "t21",
+  "title": "我的手机在哪儿？",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "Looking for a phone at home: 在, 哪儿 and 没有. Uses basics 5–7 words.",
+  "body": [
+    {"who": "我", "text": "妈妈，我的手机在哪儿？"},
+    {"who": "妈妈", "text": "在你的书里。"},
+    {"who": "我", "text": "书里没有手机。"},
+    {"who": "妈妈", "text": "在你的床上？"},
+    {"who": "我", "text": "也没有。"},
+    {"who": "妈妈", "text": "看，在你的手里！"},
+    {"who": "我", "text": "啊，对！谢谢你！"}
+  ],
+  "glossary": [
+    {"hanzi": "手机", "pinyin": "shǒujī", "en": "mobile phone"},
+    {"hanzi": "哪儿", "pinyin": "nǎr", "en": "where"},
+    {"hanzi": "书", "pinyin": "shū", "en": "book"},
+    {"hanzi": "床", "pinyin": "chuáng", "en": "bed"},
+    {"hanzi": "床上", "pinyin": "chuáng shang", "en": "on the bed"},
+    {"hanzi": "手里", "pinyin": "shǒu lǐ", "en": "in the hand"},
+    {"hanzi": "看", "pinyin": "kàn", "en": "to look"},
+    {"hanzi": "啊", "pinyin": "a", "en": "ah"},
+    {"hanzi": "对", "pinyin": "duì", "en": "right, correct"}
+  ],
+  "quiz": [
+    {"q": "谁在找手机？", "options": ["我", "妈妈", "老师", "朋友"], "answer": 0, "why": "“我的手机在哪儿？” — I am looking for it."},
+    {"q": "手机在书里吗？", "options": ["在", "不在", "在床上", "在学校"], "answer": 1, "why": "“书里没有手机。” — not in the book."},
+    {"q": "手机在哪儿？", "options": ["书里", "床上", "手里", "学校"], "answer": 2, "why": "“看，在你的手里！” — in the hand."}
+  ]
+},
+{
+  "id": "t22",
+  "title": "今天很冷",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "Two friends talk about the weather and buy fruit. 很, 太…了, 冷 and 热 from basics 9 and 12.",
+  "body": [
+    {"who": "我", "text": "今天很冷。"},
+    {"who": "安娜", "text": "是吗？明天冷吗？"},
+    {"who": "我", "text": "明天不冷，很热。"},
+    {"who": "安娜", "text": "我想去买水果。你去吗？"},
+    {"who": "我", "text": "太冷了，我不去。"},
+    {"who": "安娜", "text": "好，我去。你要什么？"},
+    {"who": "我", "text": "我要苹果，谢谢！"}
+  ],
+  "glossary": [
+    {"hanzi": "冷", "pinyin": "lěng", "en": "cold"},
+    {"hanzi": "热", "pinyin": "rè", "en": "hot"},
+    {"hanzi": "是吗", "pinyin": "shì ma", "en": "is that so?"},
+    {"hanzi": "明天", "pinyin": "míngtiān", "en": "tomorrow"},
+    {"hanzi": "水果", "pinyin": "shuǐguǒ", "en": "fruit"},
+    {"hanzi": "买", "pinyin": "mǎi", "en": "to buy"},
+    {"hanzi": "太", "pinyin": "tài", "en": "too, very"},
+    {"hanzi": "苹果", "pinyin": "píngguǒ", "en": "apple"}
+  ],
+  "quiz": [
+    {"q": "今天怎么样？", "options": ["很冷", "很热", "不冷", "不热"], "answer": 0, "why": "“今天很冷。” — it is cold today."},
+    {"q": "明天怎么样？", "options": ["很冷", "很热", "一样", "太冷"], "answer": 1, "why": "“明天不冷，很热。” — hot tomorrow."},
+    {"q": "谁去买水果？", "options": ["我", "安娜", "妈妈", "老师"], "answer": 1, "why": "安娜: “好，我去。” — Anna goes."}
+  ]
+},
+{
+  "id": "t23",
+  "title": "我的小狗",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "A small dog named 小白: what it looks like and who likes whom. Mostly basics 5 and 8 words.",
+  "body": [
+    {"who": "我", "text": "这是我的小狗。"},
+    {"who": "安娜", "text": "它叫什么名字？"},
+    {"who": "我", "text": "它叫小白。"},
+    {"who": "安娜", "text": "它大吗？"},
+    {"who": "我", "text": "不大，很小。它是白色的。"},
+    {"who": "安娜", "text": "你喜欢它吗？"},
+    {"who": "我", "text": "很喜欢！它喜欢我，我也喜欢它。"}
+  ],
+  "glossary": [
+    {"hanzi": "小狗", "pinyin": "xiǎo gǒu", "en": "little dog"},
+    {"hanzi": "它", "pinyin": "tā", "en": "it"},
+    {"hanzi": "叫", "pinyin": "jiào", "en": "to be called"},
+    {"hanzi": "名字", "pinyin": "míngzi", "en": "name"},
+    {"hanzi": "大", "pinyin": "dà", "en": "big"},
+    {"hanzi": "小", "pinyin": "xiǎo", "en": "small"},
+    {"hanzi": "白", "pinyin": "bái", "en": "white"},
+    {"hanzi": "白色", "pinyin": "báisè", "en": "white (colour)"},
+    {"hanzi": "喜欢", "pinyin": "xǐhuan", "en": "to like"}
+  ],
+  "quiz": [
+    {"q": "小狗叫什么名字？", "options": ["小白", "小明", "王明", "安娜"], "answer": 0, "why": "“它叫小白。” — its name is Xiaobai."},
+    {"q": "小狗大吗？", "options": ["很大", "很小", "不大不小", "没有狗"], "answer": 1, "why": "“不大，很小。” — very small."},
+    {"q": "小狗是什么颜色？", "options": ["白色", "黑色", "红色", "黄色"], "answer": 0, "why": "“它是白色的。” — white."}
+  ]
+},
+{
+  "id": "t24",
+  "title": "你来我家吗？",
+  "scene": "生活",
+  "level": "pre-HSK 1",
+  "minutes": 2,
+  "intro": "A friend comes over tomorrow afternoon; two cats have names. Uses 来, 只 and 有 from basics 4–5 and 10.",
+  "body": [
+    {"who": "我", "text": "小明，明天下午你来我家吗？"},
+    {"who": "小明", "text": "好！你家大吗？"},
+    {"who": "我", "text": "不大，很小。我有两只猫。"},
+    {"who": "小明", "text": "我喜欢猫！它们叫什么名字？"},
+    {"who": "我", "text": "一只叫小黑，一只叫小白。"},
+    {"who": "小明", "text": "好！我明天下午去你家。再见！"},
+    {"who": "我", "text": "再见！"}
+  ],
+  "glossary": [
+    {"hanzi": "来", "pinyin": "lái", "en": "to come"},
+    {"hanzi": "下午", "pinyin": "xiàwǔ", "en": "afternoon"},
+    {"hanzi": "家", "pinyin": "jiā", "en": "home"},
+    {"hanzi": "两只", "pinyin": "liǎng zhī", "en": "two (animals)"},
+    {"hanzi": "一只", "pinyin": "yì zhī", "en": "one (animal)"},
+    {"hanzi": "猫", "pinyin": "māo", "en": "cat"},
+    {"hanzi": "它们", "pinyin": "tāmen", "en": "they, them (animals and things)"},
+    {"hanzi": "小黑", "pinyin": "Xiǎohēi", "en": "Blackie (pet name)"},
+    {"hanzi": "小白", "pinyin": "Xiǎobái", "en": "Whitey (pet name)"},
+    {"hanzi": "再见", "pinyin": "zàijiàn", "en": "goodbye"}
+  ],
+  "quiz": [
+    {"q": "小明什么时候去我家？", "options": ["明天早上", "明天下午", "明天晚上", "今天下午"], "answer": 1, "why": "“明天下午你来我家吗？” — tomorrow afternoon."},
+    {"q": "我家有几只猫？", "options": ["一只", "两只", "三只", "没有猫"], "answer": 1, "why": "“我有两只猫。” — two cats."},
+    {"q": "猫叫什么名字？", "options": ["小黑和小白", "小明和小安", "小白和小明", "没有名字"], "answer": 0, "why": "“一只叫小黑，一只叫小白。” — two names."}
+  ]
+},
+{
+  "id": "t25",
+  "title": "明天去北京",
+  "scene": "出行",
+  "level": "HSK 1",
+  "minutes": 3,
+  "intro": "A plan for a trip to Beijing: train, when to return, and a book to buy. HSK 1 words, plus 坐 and 火车.",
+  "body": [
+    {"who": "我", "text": "明天我和朋友去北京。"},
+    {"who": "安娜", "text": "你们怎么去？"},
+    {"who": "我", "text": "我们坐火车去。"},
+    {"who": "安娜", "text": "北京大吗？"},
+    {"who": "我", "text": "很大！我想去看我的老师。"},
+    {"who": "安娜", "text": "你们什么时候回来？"},
+    {"who": "我", "text": "星期天回来。你要买什么吗？"},
+    {"who": "安娜", "text": "我要一本书。"},
+    {"who": "我", "text": "好，我给你买。"}
+  ],
+  "glossary": [
+    {"hanzi": "火车", "pinyin": "huǒchē", "en": "train"},
+    {"hanzi": "坐", "pinyin": "zuò", "en": "to take (transport)"},
+    {"hanzi": "怎么", "pinyin": "zěnme", "en": "how"},
+    {"hanzi": "什么时候", "pinyin": "shénme shíhou", "en": "when"},
+    {"hanzi": "回来", "pinyin": "huílái", "en": "to come back"},
+    {"hanzi": "给", "pinyin": "gěi", "en": "to give"},
+    {"hanzi": "本", "pinyin": "běn", "en": "measure word for books"},
+    {"hanzi": "书", "pinyin": "shū", "en": "book"}
+  ],
+  "quiz": [
+    {"q": "明天谁去北京？", "options": ["我和朋友", "我和妈妈", "安娜", "老师"], "answer": 0, "why": "“明天我和朋友去北京。” — me and my friend."},
+    {"q": "他们怎么去北京？", "options": ["坐飞机", "坐火车", "坐车", "走路"], "answer": 1, "why": "“我们坐火车去。” — by train."},
+    {"q": "他们什么时候回来？", "options": ["星期五", "星期六", "星期天", "明天"], "answer": 2, "why": "“星期天回来。” — Sunday."}
+  ]
+},
+{
+  "id": "t26",
+  "title": "买中文书",
+  "scene": "商店",
+  "level": "HSK 1",
+  "minutes": 2,
+  "intro": "Choosing a book by price: 太贵了, 便宜一点. A shop dialogue with HSK 1 numbers and money.",
+  "body": [
+    {"who": "我", "text": "你好，我要买书。"},
+    {"who": "店员", "text": "你要什么书？"},
+    {"who": "我", "text": "我要一本中文书。多少钱？"},
+    {"who": "店员", "text": "二十块。"},
+    {"who": "我", "text": "二十块？太贵了。有便宜一点的吗？"},
+    {"who": "店员", "text": "这本十块，很便宜。"},
+    {"who": "我", "text": "好，我要这本。谢谢你！"}
+  ],
+  "glossary": [
+    {"hanzi": "店员", "pinyin": "diànyuán", "en": "shop assistant"},
+    {"hanzi": "中文书", "pinyin": "Zhōngwén shū", "en": "Chinese book"},
+    {"hanzi": "本", "pinyin": "běn", "en": "measure word for books"},
+    {"hanzi": "太贵了", "pinyin": "tài guì le", "en": "too expensive"},
+    {"hanzi": "便宜一点", "pinyin": "piányi yìdiǎn", "en": "a little cheaper"},
+    {"hanzi": "这本", "pinyin": "zhè běn", "en": "this one (book)"}
+  ],
+  "quiz": [
+    {"q": "他要买什么？", "options": ["书", "水果", "咖啡", "手机"], "answer": 0, "why": "“我要买书。” — a book."},
+    {"q": "二十块的书贵吗？", "options": ["不贵", "太贵了", "很便宜", "不知道"], "answer": 1, "why": "“二十块？太贵了。” — too expensive."},
+    {"q": "他买了哪本书？", "options": ["二十块的", "十块的", "五块的", "两块的"], "answer": 1, "why": "“这本十块，很便宜。” — the ten-yuan book."}
+  ]
+},
+{
+  "id": "t27",
+  "title": "我的老师",
+  "scene": "学校",
+  "level": "HSK 1",
+  "minutes": 2,
+  "intro": "A teacher from Beijing who speaks English and Chinese, and a student still learning. HSK 1 words.",
+  "body": [
+    {"who": "我", "text": "这是我的老师。"},
+    {"who": "安娜", "text": "他是中国人吗？"},
+    {"who": "我", "text": "是。他是北京人。"},
+    {"who": "安娜", "text": "他会说英文吗？"},
+    {"who": "我", "text": "他会说英文，也会说中文。"},
+    {"who": "安娜", "text": "你的中文怎么样？"},
+    {"who": "我", "text": "我的中文不太好。老师很好。"},
+    {"who": "安娜", "text": "你喜欢你的老师吗？"},
+    {"who": "我", "text": "很喜欢！他也喜欢我们。"}
+  ],
+  "glossary": [
+    {"hanzi": "老师", "pinyin": "lǎoshī", "en": "teacher"},
+    {"hanzi": "中国人", "pinyin": "Zhōngguó rén", "en": "Chinese person"},
+    {"hanzi": "北京人", "pinyin": "Běijīng rén", "en": "person from Beijing"},
+    {"hanzi": "英文", "pinyin": "Yīngwén", "en": "English (language)"},
+    {"hanzi": "中文", "pinyin": "Zhōngwén", "en": "Chinese (language)"},
+    {"hanzi": "怎么样", "pinyin": "zěnmeyàng", "en": "how is it?"},
+    {"hanzi": "我们", "pinyin": "wǒmen", "en": "we, us"},
+    {"hanzi": "喜欢", "pinyin": "xǐhuan", "en": "to like"}
+  ],
+  "quiz": [
+    {"q": "老师是哪国人？", "options": ["中国人", "美国人", "英国人", "日本人"], "answer": 0, "why": "“是。他是北京人。” — Chinese."},
+    {"q": "老师会说什么？", "options": ["英文和中文", "只说英文", "只说中文", "法语"], "answer": 0, "why": "“他会说英文，也会说中文。” — both."},
+    {"q": "我的中文怎么样？", "options": ["很好", "不太好", "太贵了", "很便宜"], "answer": 1, "why": "“我的中文不太好。” — not very good yet."}
+  ]
 }
 ]
