@@ -1,4 +1,4 @@
-const CACHE = 'zhixing-v17';
+const CACHE = 'zhixing-v18';
 
 const ASSETS = [
   '/',
@@ -73,7 +73,9 @@ self.addEventListener('fetch', (event) => {
 
   if (FRESH(url)) {
     event.respondWith(
-      fetch(req)
+      // no-store skips the browser HTTP cache too: the CDN answers .js with a
+      // 4-hour max-age, so a plain fetch could replay yesterday's bundle.
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

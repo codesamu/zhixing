@@ -264,17 +264,32 @@ netStatus();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   // A new worker taking over means the code on the page is one deploy behind;
-  // reload once so the open app is the one the server is serving.
+  // reload once so the open app is the one the server is serving. A page that
+  // started without a controller is the first install calling clients.claim(),
+  // not an update: reloading there can restart the install again and again
+  // (desktop Safari does this) and turns the tab into a refresh loop.
+  const hadController = Boolean(navigator.serviceWorker.controller);
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloaded) return;
+    if (reloaded || !hadController) return;
+    // At most one reload per half minute, so a worker that keeps being
+    // replaced can never hold the tab in a refresh loop.
+    let last = 0;
+    try {
+      last = Number(sessionStorage.getItem('zx-sw-reload') || 0);
+    } catch {}
+    if (Date.now() - last < 30000) return;
     reloaded = true;
+    try {
+      sessionStorage.setItem('zx-sw-reload', String(Date.now()));
+    } catch {}
     location.reload();
   });
 
   window.addEventListener('load', () => {
     navigator.serviceWorker
-      .register('/sw.js')
+      // updateViaCache: 'none' so a CDN cache header cannot pin an old worker.
+      .register('/sw.js', { updateViaCache: 'none' })
       // Ask for a new worker on every open: a deploy is otherwise only noticed
       // when the browser happens to check on its own.
       .then((reg) => reg.update())
